@@ -29,6 +29,9 @@
 #tutorial { margin-top: 1.5rem; }
 .servicio-pago { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--linea); border-radius: 8px; }
 .servicio-pago .boton { width: 100%; }
+.previa { margin: 1rem 0; border: 1px solid var(--linea); border-radius: 8px; }
+.previa summary { cursor: pointer; padding: .9rem 1rem; min-height: 44px; font-weight: 600; color: #1d5fa8; }
+.previa > div { padding: 0 1rem 1rem; }
 .elegir-entidad { display: grid; gap: .5rem; margin: 1rem 0; }
 .elegir-entidad p { margin: 0 0 .25rem; font-weight: 600; }
 .elegir-entidad .boton[aria-pressed="true"] { background: var(--principal); color: var(--sobre-principal); }

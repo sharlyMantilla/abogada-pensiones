@@ -182,12 +182,25 @@ function iniciarPagina() {
     return [caja];
   }
   // En el tutorial se pregunta primero la entidad y se muestran solo sus pasos. La respuesta no se guarda ni se envía.
-  const ENTIDADES = [['colpensiones', 'Colpensiones'], ['porvenir', 'Porvenir'], ['proteccion', 'Protección'], ['colfondos', 'Colfondos'], ['skandia', 'Skandia'], ['ruaf', 'No sé dónde estoy afiliado']];
+  const ENTIDADES = [['colpensiones', 'Colpensiones'], ['porvenir', 'Porvenir'], ['proteccion', 'Protección'], ['colfondos', 'Colfondos'], ['skandia', 'Skandia']];
   function elegirEntidad(trozos) {
     const raices = trozos.filter(n => n.nodeType === 1);
     const todos = sel => raices.flatMap(n => [...(n.matches(sel) ? [n] : []), ...n.querySelectorAll(sel)]);
-    const lista = todos('dl')[0], pasos = todos('[data-entidad]'), fondos = todos('[data-grupo="fondos"]');
+    const lista = todos('dl')[0], fondos = todos('[data-grupo="fondos"]');
+    const pasos = todos('[data-entidad]').filter(p => p.dataset.entidad !== 'ruaf');
     if (!lista || pasos.length < ENTIDADES.length) return;
+    // Quien no sabe dónde está afiliado despliega primero cómo averiguarlo; los demás lo dejan plegado.
+    const ruaf = todos('[data-entidad="ruaf"]')[0];
+    let previa = null;
+    if (ruaf) {
+      previa = document.createElement('details');
+      previa.className = 'previa';
+      previa.append(crear('summary', '¿No sabe dónde está afiliado? Despliegue aquí para ver cómo averiguarlo'));
+      const cuerpo = crear('div', '');
+      cuerpo.append(...(ruaf.querySelector('dd') ?? ruaf).childNodes);
+      previa.append(cuerpo);
+      ruaf.remove();
+    }
     const caja = crear('div', '');
     caja.className = 'elegir-entidad';
     caja.setAttribute('role', 'group');
@@ -210,7 +223,8 @@ function iniciarPagina() {
     }
     // La lista es un trozo suelto que todavía no está en la página: la caja entra en la misma fila.
     const lugar = trozos.indexOf(lista);
-    if (lugar >= 0) trozos.splice(lugar, 0, caja); else lista.before(caja);
+    const nuevos = previa ? [previa, caja] : [caja];
+    if (lugar >= 0) trozos.splice(lugar, 0, ...nuevos); else lista.before(...nuevos);
     elegir('');
   }
   function panelLectura(id, titulo, abrir, ocultar, secciones, archivo, cargar, activo, volver) {
