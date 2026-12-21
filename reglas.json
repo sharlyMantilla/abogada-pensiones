@@ -550,6 +550,27 @@
       "aplicable": true,
       "parametros": {},
       "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-049",
+      "titulo": "Semana cotizada · días calendario",
+      "queDice": "Una semana cotizada equivale a siete días calendario. Para estimar la duración de un período, diferencie los días respaldados por aportes de los que aún se investigan.",
+      "aQuienAplica": "Conteo de semanas en el marco del artículo 33 de la Ley 100. Para la historia laboral, verificar los períodos que reconoce la administradora.",
+      "valor": "1 semana cotizada = 7 días calendario. Para contrastar un período, dividir los días acreditados entre 7 sin redondear al alza ni duplicar días coincidentes. El conteo definitivo corresponde a la administradora.",
+      "norma": "Ley 100 de 1993, art. 33, parágrafo 2, modificado por la Ley 797 de 2003, art. 9. Vigencia de la modificación según art. 24 de la Ley 797.",
+      "sentencia": "No se usa una sentencia para la equivalencia citada.",
+      "vigenteDesde": "2003-01-29",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0797_2003.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«de siete (7) días calendario.»",
+      "revisadaPorDariela": false,
+      "rol": "R-049",
+      "aplicable": true,
+      "parametros": {
+        "diasSemana": 7
+      },
+      "requiereRevisionIndividual": false
     }
   ],
   "relevos": [],
@@ -662,6 +683,11 @@
     {
       "id": "R-044",
       "titulo": "Trámites de pago de mesadas",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-050",
+      "titulo": "Indemnización sustitutiva y devolución de saldos · decisión",
       "motivo": "nueva ficha pendiente de integración"
     }
   ],
@@ -780,6 +806,58 @@
         "-",
         "#R-021.semanas",
         "@semanasTresAnios"
+      ],
+      "maxTresAniosInvalidez": [
+        "/",
+        [
+          "-",
+          [
+            "*",
+            365,
+            "#R-021.anios"
+          ],
+          -1
+        ],
+        "#R-049.diasSemana"
+      ],
+      "maxUnAnioJoven": [
+        "/",
+        [
+          "-",
+          [
+            "*",
+            365,
+            "#R-023.anios"
+          ],
+          -1
+        ],
+        "#R-049.diasSemana"
+      ],
+      "maxTresAniosFamilia": [
+        "/",
+        [
+          "-",
+          [
+            "*",
+            365,
+            "#R-025.anios"
+          ],
+          -1
+        ],
+        "#R-049.diasSemana"
+      ],
+      "maxSemanasVida": [
+        "/",
+        [
+          "*",
+          [
+            "-",
+            "@edad",
+            -1
+          ],
+          366
+        ],
+        "#R-049.diasSemana"
       ]
     },
     "nodos": {
@@ -911,9 +989,25 @@
       "historiaRPM": {
         "campo": "semanas",
         "titulo": "¿Cuántas semanas tiene cotizadas en total?",
-        "siguiente": "umbralEdad",
+        "siguiente": "validarVejezRPM",
         "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
         "entero": false
+      },
+      "validarVejezRPM": {
+        "condicion": [
+          ">",
+          "@semanas",
+          "$maxSemanasVida"
+        ],
+        "cumple": "contradiccionVejez",
+        "otro": "umbralEdad",
+        "usar": []
+      },
+      "contradiccionVejez": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas totales indicadas superan el tiempo calendario posible para la edad informada (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Revise que no haya un error de escritura en la edad o en las semanas; use Volver para corregir el dato o pida revisión a Dariela con su historia laboral.",
+        "usar": []
       },
       "umbralEdad": {
         "condicion": [
@@ -1152,9 +1246,19 @@
       "historiaRAIS": {
         "campo": "semanas",
         "titulo": "¿Cuántas semanas tiene cotizadas en total?",
-        "siguiente": "accesoGarantia",
+        "siguiente": "validarVejezRAIS",
         "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
         "entero": false
+      },
+      "validarVejezRAIS": {
+        "condicion": [
+          ">",
+          "@semanas",
+          "$maxSemanasVida"
+        ],
+        "cumple": "contradiccionVejez",
+        "otro": "accesoGarantia",
+        "usar": []
       },
       "accesoGarantia": {
         "condicion": [
@@ -1238,9 +1342,27 @@
       "permanencia": {
         "campo": "aniosPermanencia",
         "titulo": "¿Cuántos años completos han pasado desde la última elección de régimen?",
-        "siguiente": "bloqueo",
+        "siguiente": "validarTraslado",
         "ayuda": "Verifique la fecha en su certificado de afiliación.",
         "entero": true
+      },
+      "validarTraslado": {
+        "condicion": [
+          ">",
+          "@aniosPermanencia",
+          "@edad"
+        ],
+        "cumple": "contradiccionTraslado",
+        "otro": "bloqueo",
+        "usar": [
+          "R-032"
+        ]
+      },
+      "contradiccionTraslado": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Los años completos de permanencia indicados superan la edad informada. Verifique si escribió un año calendario en lugar de los años transcurridos; use Volver para corregir el dato o pida revisión a Dariela con su certificado de afiliación.",
+        "usar": []
       },
       "bloqueo": {
         "condicion": [
@@ -1362,9 +1484,27 @@
       "periodo": {
         "campo": "semanasTresAnios",
         "titulo": "¿Cuántas semanas cotizó en los {#R-021.anios} años anteriores?",
-        "siguiente": "invalidez",
+        "siguiente": "validarTresAniosInvalidez",
         "ayuda": "Para enfermedad cuente desde la fecha de estructuración hacia atrás. Para accidente, desde el día del hecho hacia atrás.",
         "entero": false
+      },
+      "validarTresAniosInvalidez": {
+        "condicion": [
+          ">",
+          "@semanasTresAnios",
+          "$maxTresAniosInvalidez"
+        ],
+        "cumple": "contradiccionTresAniosInvalidez",
+        "otro": "invalidez",
+        "usar": [
+          "R-021"
+        ]
+      },
+      "contradiccionTresAniosInvalidez": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas para los últimos {#R-021.anios} años superan el tiempo calendario posible de ese período (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Revise si escribió las semanas totales por error; use Volver para corregir el dato o pida revisión a Dariela con su historia laboral.",
+        "usar": []
       },
       "invalidez": {
         "condicion": [
@@ -1406,12 +1546,28 @@
       "periodoJoven": {
         "campo": "semanasUltimoAnio",
         "titulo": "¿Cuántas semanas cotizó en el último año?",
-        "siguiente": "semanasJoven",
+        "siguiente": "validarUnAnioJoven",
         "ayuda": "Cuente el año inmediatamente anterior al hecho o a la declaración de invalidez. Si hay duda sobre el período, solicite revisión.",
         "entero": false,
         "usar": [
           "R-023"
         ]
+      },
+      "validarUnAnioJoven": {
+        "condicion": [
+          ">",
+          "@semanasUltimoAnio",
+          "$maxUnAnioJoven"
+        ],
+        "cumple": "contradiccionUnAnioJoven",
+        "otro": "semanasJoven",
+        "usar": []
+      },
+      "contradiccionUnAnioJoven": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas para el último año superan el tiempo calendario posible de {#R-023.anios} año (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Use Volver para corregir el dato o pida revisión a Dariela con su historia laboral.",
+        "usar": []
       },
       "semanasJoven": {
         "condicion": [
@@ -1452,9 +1608,44 @@
       "historiaEspecial": {
         "campo": "semanas",
         "titulo": "¿Cuántas semanas tiene cotizadas en total?",
-        "siguiente": "especial",
+        "siguiente": "validarSemanasInvalidez",
         "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
         "entero": false
+      },
+      "validarSemanasInvalidez": {
+        "condicion": [
+          "o",
+          [
+            ">",
+            "@semanasTresAnios",
+            "@semanas"
+          ],
+          [
+            "y",
+            [
+              ">=",
+              "#R-023.edadMaxima",
+              "@edad"
+            ],
+            [
+              ">",
+              "@semanasUltimoAnio",
+              "@semanas"
+            ]
+          ]
+        ],
+        "cumple": "contradiccionSemanasInvalidez",
+        "otro": "especial",
+        "usar": []
+      },
+      "contradiccionSemanasInvalidez": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas en un período reciente superan las semanas totales cotizadas. Como el período reciente forma parte del total, revise ambas cifras en su historia laboral, use Volver para corregirlas o pida revisión a Dariela.",
+        "usar": [
+          "R-033",
+          "R-049"
+        ]
       },
       "especial": {
         "condicion": [
@@ -1547,9 +1738,25 @@
       "historiaFamilia": {
         "campo": "semanasTresAnios",
         "titulo": "¿Cuántas semanas cotizó en los {#R-025.anios} años anteriores al fallecimiento?",
-        "siguiente": "cotizo",
+        "siguiente": "validarTresAniosFamilia",
         "ayuda": "",
         "entero": false
+      },
+      "validarTresAniosFamilia": {
+        "condicion": [
+          ">",
+          "@semanasTresAnios",
+          "$maxTresAniosFamilia"
+        ],
+        "cumple": "contradiccionTresAniosFamilia",
+        "otro": "cotizo",
+        "usar": []
+      },
+      "contradiccionTresAniosFamilia": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas para los últimos {#R-025.anios} años anteriores al fallecimiento superan el tiempo calendario posible de ese período (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Revise si escribió las semanas totales por error; use Volver para corregir el dato o pida revisión a Dariela con la historia laboral.",
+        "usar": []
       },
       "cotizo": {
         "condicion": [
