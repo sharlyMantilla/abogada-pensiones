@@ -123,6 +123,13 @@ export function mensajeConsulta(resultado, incluirDetalle = false) {
     '¿Qué documentos debo preparar y cuál es el valor de la consulta?';
 }
 
+export function mostrarGuia(r) {
+  // "falta_edad" también puede remitir solo a una proyección del fondo.
+  if (['falta_edad', 'datos_contradictorios'].includes(r.resultado)) return /historia laboral/i.test(r.detalle);
+  return ['faltan_semanas', 'cumple_umbral_ordinario', 'revisar_indemnizacion',
+    'pedir_historia_laboral', 'revisar_mora_patronal', 'reunir_soportes', 'aclarar_vacios'].includes(r.resultado);
+}
+
 function iniciarPagina() {
   const el = id => document.getElementById(id);
   const crear = (tipo, texto) => {
@@ -149,85 +156,117 @@ function iniciarPagina() {
     el('resumen').value = '';
     el('resumen').removeAttribute('aria-invalid');
     el('whatsapp').disabled = true;
-    cerrarInforme();
+    cerrarLecturas();
     for (const id of ['estado', 'detalle', 'fuentes', 'cautela', 'orientacion', 'controles', 'pregunta', 'ayuda', 'error', 'error-resumen']) {
       el(id).replaceChildren();
     }
     actualizar();
   }
 
-  // Tarea 45 · Informe pago dentro del resultado. Se lee la página propia del informe (mismo
-  // sitio, sin parámetros ni datos de la persona) y se muestra aquí, para no salir del resultado.
+  // Las dos lecturas usan rutas fijas sin respuestas ni datos en la URL.
   const SECCIONES_INFORME = ['que-recibe', 'que-no-incluye', 'ejemplo-ficticio'];
-  const TEXTO_VER = 'Ver qué incluye y un ejemplo ficticio';
-  const TEXTO_OCULTAR = 'Ocultar la explicación del informe';
+  const SECCIONES_GUIA = ['donde', 'claves', 'que-revisar', 'faltantes', 'corregir'];
+  function panelLectura(id, titulo, abrir, ocultar, secciones, archivo, cargar) {
+    const boton = el('ver-' + id);
+    const contenido = el(id + '-contenido');
+    const estado = el(id + '-estado');
+    let version = 0;
+    function cerrarPanel() {
+      version++;
+      contenido.hidden = true;
+      contenido.replaceChildren();
+      estado.replaceChildren();
+      boton.disabled = false;
+      boton.textContent = abrir;
+      boton.setAttribute('aria-expanded', 'false');
+    }
 
-  function cerrarInforme() {
-    el('informe-contenido').hidden = true;
-    el('informe-contenido').replaceChildren();
-    el('informe-estado').replaceChildren();
-    el('ver-informe').disabled = false;
-    el('ver-informe').textContent = TEXTO_VER;
-    el('ver-informe').setAttribute('aria-expanded', 'false');
+    async function desplegar() {
+      const actual = ++version;
+      boton.disabled = true;
+      estado.textContent = 'Cargando ' + titulo + '…';
+      try {
+        const respuesta = await cargar();
+        if (!respuesta.ok) throw new Error();
+        const pagina = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
+        const trozos = [];
+        for (const id of secciones) {
+          const origen = pagina.getElementById(id)?.querySelector('.ancho');
+          if (!origen) throw new Error();
+          const copia = document.importNode(origen, true);
+          copia.querySelectorAll('script, style, iframe, form, object, embed, link, img').forEach(n => n.remove());
+          for (const n of copia.querySelectorAll('*')) {
+            for (const a of [...n.attributes]) if (a.name === 'id' || a.name.startsWith('on')) n.removeAttribute(a.name);
+          }
+          for (const [de, a] of [['h3', 'h4'], ['h2', 'h3']]) {
+            for (const t of copia.querySelectorAll(de)) {
+              const nuevo = document.createElement(a);
+              nuevo.append(...t.childNodes);
+              t.replaceWith(nuevo);
+            }
+          }
+          // Un enlace dentro de la explicación abre otra pestaña: esta conserva las respuestas.
+          for (const enlace of copia.querySelectorAll('a')) {
+            enlace.setAttribute('target', '_blank');
+            const destino = new URL(enlace.getAttribute('href'), location.href);
+            if (destino.origin !== location.origin || destino.search || destino.hash) {
+              enlace.replaceWith(...enlace.childNodes);
+              continue;
+            }
+            enlace.setAttribute('rel', 'noopener noreferrer');
+            enlace.append(' (otra pestaña)');
+          }
+          trozos.push(...copia.childNodes);
+        }
+        if (actual !== version || el('resultado').hidden) return;
+        const cerrar = crear('button', 'Ocultar y volver a mi orientación');
+        cerrar.type = 'button';
+        cerrar.className = 'boton boton-claro';
+        cerrar.addEventListener('click', () => { cerrarPanel(); el('orientacion').focus(); });
+        if (id === 'informe') trozos.push(crear('p', 'Si quiere pedir el informe, use «Consultar con Dariela», más abajo. Nada se envía hasta que usted lo decida.'));
+        contenido.replaceChildren(...trozos, cerrar);
+        contenido.hidden = false;
+        estado.replaceChildren();
+        boton.textContent = ocultar;
+        boton.setAttribute('aria-expanded', 'true');
+        boton.disabled = false;
+        if (id === 'guia') contenido.focus();
+      } catch {
+        if (actual !== version) return;
+        cerrarPanel();
+        const enlace = crear('a', 'Abrir ' + titulo + ' en otra pestaña');
+        enlace.href = archivo;
+        enlace.target = '_blank';
+        enlace.rel = 'noopener noreferrer';
+        estado.replaceChildren(crear('span', 'No fue posible mostrarla aquí. Sus respuestas siguen en esta página. '), enlace);
+      }
+    }
+
+    boton.addEventListener('click', () => {
+      if (el('resultado').hidden || (id === 'guia' && el('guia').hidden)) return;
+      if (contenido.hidden) desplegar(); else cerrarPanel();
+    });
+    return cerrarPanel;
   }
 
-  async function abrirInforme() {
-    const actual = intento;
-    el('ver-informe').disabled = true;
-    el('informe-estado').textContent = 'Cargando la explicación del informe…';
-    try {
-      const respuesta = await fetch('./informe-historia-laboral.html', { credentials: 'omit', redirect: 'error' });
-      if (!respuesta.ok) throw new Error();
-      const pagina = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
-      const trozos = [];
-      for (const id of SECCIONES_INFORME) {
-        const origen = pagina.getElementById(id)?.querySelector('.ancho');
-        if (!origen) throw new Error();
-        const copia = document.importNode(origen, true);
-        copia.querySelectorAll('script, style, iframe, form, object, embed, link, img').forEach(n => n.remove());
-        for (const n of copia.querySelectorAll('*')) {
-          for (const a of [...n.attributes]) if (a.name === 'id' || a.name.startsWith('on')) n.removeAttribute(a.name);
-        }
-        for (const [de, a] of [['h3', 'h4'], ['h2', 'h3']]) {
-          for (const t of copia.querySelectorAll(de)) {
-            const nuevo = document.createElement(a);
-            nuevo.append(...t.childNodes);
-            t.replaceWith(nuevo);
-          }
-        }
-        // Un enlace dentro de la explicación abre otra pestaña: esta conserva las respuestas.
-        for (const enlace of copia.querySelectorAll('a')) {
-          enlace.setAttribute('target', '_blank');
-          enlace.setAttribute('rel', 'noopener');
-        }
-        trozos.push(...copia.childNodes);
-      }
-      if (actual !== intento || el('resultado').hidden) return;
-      const cerrar = crear('button', 'Ocultar y volver a mi orientación');
-      cerrar.type = 'button';
-      cerrar.className = 'boton boton-claro';
-      cerrar.addEventListener('click', () => { cerrarInforme(); el('orientacion').focus(); });
-      el('informe-contenido').replaceChildren(...trozos,
-        crear('p', 'Si quiere pedir el informe, use «Consultar con Dariela», más abajo. Nada se envía hasta que usted lo decida.'), cerrar);
-      el('informe-contenido').hidden = false;
-      el('informe-estado').replaceChildren();
-      el('ver-informe').textContent = TEXTO_OCULTAR;
-      el('ver-informe').setAttribute('aria-expanded', 'true');
-      el('ver-informe').disabled = false;
-    } catch {
-      if (actual !== intento) return;
-      cerrarInforme();
-      const enlace = crear('a', 'Abrir la explicación del informe en otra pestaña');
-      enlace.href = 'informe-historia-laboral.html';
-      enlace.target = '_blank';
-      enlace.rel = 'noopener';
-      el('informe-estado').replaceChildren(
-        crear('span', 'No fue posible mostrarla aquí. Sus respuestas siguen en esta página. '), enlace);
-    }
+  const cerrarInforme = panelLectura('informe', 'la explicación del informe',
+    'Ver qué incluye y un ejemplo ficticio', 'Ocultar la explicación del informe',
+    SECCIONES_INFORME, 'informe-historia-laboral.html',
+    () => fetch('./informe-historia-laboral.html', { credentials: 'omit', redirect: 'error' }));
+  const cerrarGuia = panelLectura('guia', 'la guía de historia laboral',
+    'Cómo obtener y leer mi historia laboral', 'Ocultar la guía de historia laboral',
+    SECCIONES_GUIA, 'como-obtener-y-leer-historia-laboral.html',
+    () => fetch('./como-obtener-y-leer-historia-laboral.html', { credentials: 'omit', redirect: 'error' }));
+
+  function cerrarLecturas() {
+    cerrarInforme();
+    cerrarGuia();
+    el('guia').hidden = true;
   }
 
   function pintarResultado(r) {
-    cerrarInforme();
+    cerrarLecturas();
+    el('guia').hidden = !mostrarGuia(r);
     el('orientacion').textContent = r.titulo;
     el('detalle').textContent = r.detalle;
     const usadas = [...datos.reglas, ...(datos.relevos ?? [])].filter(f => r.fichas.includes(f.id));
@@ -332,7 +371,7 @@ function iniciarPagina() {
   el('anterior').addEventListener('click', () => {
     if (!historia.length) { borrar(); el('datos').focus(); return; }
     historia.pop();
-    cerrarInforme();
+    cerrarLecturas();
     el('resumen').value = '';
     limpiarAvisoResumen();
     el('fuentes').replaceChildren();
@@ -340,10 +379,6 @@ function iniciarPagina() {
     mostrar();
   });
   el('borrar').addEventListener('click', () => { borrar(); el('datos').focus(); });
-  el('ver-informe').addEventListener('click', () => {
-    if (el('resultado').hidden) return;
-    if (el('informe-contenido').hidden) abrirInforme(); else cerrarInforme();
-  });
   el('resumen').addEventListener('input', () => {
     if (el('resumen').value.trim()) limpiarAvisoResumen();
   });
