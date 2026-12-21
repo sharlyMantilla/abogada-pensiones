@@ -13,15 +13,16 @@ export function evaluar(datos, respuestas, fecha = fechaColombia()) {
     return consulta('La fecha está fuera del período cubierto. Confirme con la abogada qué normas están vigentes.', 'revisar_vigencia');
   }
   const { nodos, variables } = datos.flujo;
-  const activas = new Map(datos.reglas.filter(r => r.aplicable &&
+  // El flujo nombra cada regla por su rol. La ficha que rige en la fecha lo ocupa.
+  const activas = new Map([...datos.reglas, ...(Array.isArray(datos.relevos) ? datos.relevos : [])].filter(r => r.aplicable &&
     r.vigenteDesde.slice(0, 10) <= fecha &&
     (r.vigenteHasta.startsWith('sin fecha de fin') || r.vigenteHasta.slice(0, 10) >= fecha)
-  ).map(r => [r.id, r]));
+  ).map(r => [r.rol ?? r.id, r]));
 
   function usar(id) {
     const ficha = activas.get(id);
     if (!ficha) throw new Error('Falta una ficha vigente');
-    fichas.add(id);
+    fichas.add(ficha.id);
     return ficha;
   }
 
@@ -152,7 +153,7 @@ function iniciarPagina() {
   function pintarResultado(r) {
     el('orientacion').textContent = r.titulo;
     el('detalle').textContent = r.detalle;
-    const usadas = datos.reglas.filter(f => r.fichas.includes(f.id));
+    const usadas = [...datos.reglas, ...(datos.relevos ?? [])].filter(f => r.fichas.includes(f.id));
     const lista = el('fuentes');
     lista.replaceChildren(crear('strong', usadas.length ? 'Reglas utilizadas' : 'Sin cálculo individual'));
     for (const f of usadas) {
