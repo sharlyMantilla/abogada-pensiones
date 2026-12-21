@@ -149,13 +149,85 @@ function iniciarPagina() {
     el('resumen').value = '';
     el('resumen').removeAttribute('aria-invalid');
     el('whatsapp').disabled = true;
+    cerrarInforme();
     for (const id of ['estado', 'detalle', 'fuentes', 'cautela', 'orientacion', 'controles', 'pregunta', 'ayuda', 'error', 'error-resumen']) {
       el(id).replaceChildren();
     }
     actualizar();
   }
 
+  // Tarea 45 · Informe pago dentro del resultado. Se lee la página propia del informe (mismo
+  // sitio, sin parámetros ni datos de la persona) y se muestra aquí, para no salir del resultado.
+  const SECCIONES_INFORME = ['que-recibe', 'que-no-incluye', 'ejemplo-ficticio'];
+  const TEXTO_VER = 'Ver qué incluye y un ejemplo ficticio';
+  const TEXTO_OCULTAR = 'Ocultar la explicación del informe';
+
+  function cerrarInforme() {
+    el('informe-contenido').hidden = true;
+    el('informe-contenido').replaceChildren();
+    el('informe-estado').replaceChildren();
+    el('ver-informe').disabled = false;
+    el('ver-informe').textContent = TEXTO_VER;
+    el('ver-informe').setAttribute('aria-expanded', 'false');
+  }
+
+  async function abrirInforme() {
+    const actual = intento;
+    el('ver-informe').disabled = true;
+    el('informe-estado').textContent = 'Cargando la explicación del informe…';
+    try {
+      const respuesta = await fetch('./informe-historia-laboral.html', { credentials: 'omit', redirect: 'error' });
+      if (!respuesta.ok) throw new Error();
+      const pagina = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
+      const trozos = [];
+      for (const id of SECCIONES_INFORME) {
+        const origen = pagina.getElementById(id)?.querySelector('.ancho');
+        if (!origen) throw new Error();
+        const copia = document.importNode(origen, true);
+        copia.querySelectorAll('script, style, iframe, form, object, embed, link, img').forEach(n => n.remove());
+        for (const n of copia.querySelectorAll('*')) {
+          for (const a of [...n.attributes]) if (a.name === 'id' || a.name.startsWith('on')) n.removeAttribute(a.name);
+        }
+        for (const [de, a] of [['h3', 'h4'], ['h2', 'h3']]) {
+          for (const t of copia.querySelectorAll(de)) {
+            const nuevo = document.createElement(a);
+            nuevo.append(...t.childNodes);
+            t.replaceWith(nuevo);
+          }
+        }
+        // Un enlace dentro de la explicación abre otra pestaña: esta conserva las respuestas.
+        for (const enlace of copia.querySelectorAll('a')) {
+          enlace.setAttribute('target', '_blank');
+          enlace.setAttribute('rel', 'noopener');
+        }
+        trozos.push(...copia.childNodes);
+      }
+      if (actual !== intento || el('resultado').hidden) return;
+      const cerrar = crear('button', 'Ocultar y volver a mi orientación');
+      cerrar.type = 'button';
+      cerrar.className = 'boton boton-claro';
+      cerrar.addEventListener('click', () => { cerrarInforme(); el('orientacion').focus(); });
+      el('informe-contenido').replaceChildren(...trozos,
+        crear('p', 'Si quiere pedir el informe, use «Consultar con Dariela», más abajo. Nada se envía hasta que usted lo decida.'), cerrar);
+      el('informe-contenido').hidden = false;
+      el('informe-estado').replaceChildren();
+      el('ver-informe').textContent = TEXTO_OCULTAR;
+      el('ver-informe').setAttribute('aria-expanded', 'true');
+      el('ver-informe').disabled = false;
+    } catch {
+      if (actual !== intento) return;
+      cerrarInforme();
+      const enlace = crear('a', 'Abrir la explicación del informe en otra pestaña');
+      enlace.href = 'informe-historia-laboral.html';
+      enlace.target = '_blank';
+      enlace.rel = 'noopener';
+      el('informe-estado').replaceChildren(
+        crear('span', 'No fue posible mostrarla aquí. Sus respuestas siguen en esta página. '), enlace);
+    }
+  }
+
   function pintarResultado(r) {
+    cerrarInforme();
     el('orientacion').textContent = r.titulo;
     el('detalle').textContent = r.detalle;
     const usadas = [...datos.reglas, ...(datos.relevos ?? [])].filter(f => r.fichas.includes(f.id));
@@ -260,6 +332,7 @@ function iniciarPagina() {
   el('anterior').addEventListener('click', () => {
     if (!historia.length) { borrar(); el('datos').focus(); return; }
     historia.pop();
+    cerrarInforme();
     el('resumen').value = '';
     limpiarAvisoResumen();
     el('fuentes').replaceChildren();
@@ -267,6 +340,10 @@ function iniciarPagina() {
     mostrar();
   });
   el('borrar').addEventListener('click', () => { borrar(); el('datos').focus(); });
+  el('ver-informe').addEventListener('click', () => {
+    if (el('resultado').hidden) return;
+    if (el('informe-contenido').hidden) abrirInforme(); else cerrarInforme();
+  });
   el('resumen').addEventListener('input', () => {
     if (el('resumen').value.trim()) limpiarAvisoResumen();
   });

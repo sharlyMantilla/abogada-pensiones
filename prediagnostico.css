@@ -11,19 +11,25 @@
 .consulta input:focus-visible, .consulta textarea:focus-visible, .consulta button:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 .aceptacion { display: flex; gap: .85rem; border-top: 1px solid var(--linea); padding-block: 1rem; cursor: pointer; }
 .aceptacion input { margin: .1rem 0 0; width: 1.5rem; height: 1.5rem; flex-shrink: 0; accent-color: var(--principal); }
-#empezar, #whatsapp { width: 100%; margin-top: .75rem; }
+#empezar, #whatsapp, #ver-informe, #informe-contenido > button { width: 100%; margin-top: .75rem; }
 #controles { display: grid; gap: .65rem; margin-top: 1.4rem; }
 #controles .opcion { display: flex; gap: .5rem; justify-content: space-between; align-items: center; text-align: left; border-width: 1px; }
 .opcion::after { content: ""; width: .45rem; height: .45rem; flex: none; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); }
 .consulta input[type="text"], .consulta textarea { background: var(--fondo); color: var(--tinta); border: 1px solid var(--tinta-suave); padding: .75rem; width: 100%; border-radius: var(--radio); }
 .consulta textarea { margin-top: .8rem; resize: vertical; }
 #progreso, #estado, #ayuda { color: var(--tinta-suave); }
-#estado:empty, #error:empty, #error-resumen:empty, #ayuda:empty { display: none; }
+#estado:empty, #error:empty, #error-resumen:empty, #ayuda:empty, #informe-estado:empty { display: none; }
 #error, #error-resumen, #estado:not(:empty) { margin-top: 1rem; }
 #detalle { font-size: 1.2rem; }
 #fuentes { padding-top: 1rem; border-top: 1px solid var(--linea); }
 #fuentes summary { cursor: pointer; font-weight: 600; padding-block: .6rem; }
 #fuentes details p { margin: .25rem 0 1rem; font-size: 1rem; }
+#informe-estado { margin-top: 1rem; color: var(--tinta-suave); }
+#informe-contenido { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+#informe-contenido h3 { margin-top: 1.6rem; }
+#informe-contenido > p:last-of-type { margin-top: 1.2rem; }
+#informe-contenido h4 { margin: 0 0 .25em; font-size: 1.05rem; }
+#informe-contenido .tarjetas { grid-template-columns: minmax(0, 1fr); }
 .politica h2 { margin-top: 2rem; }
 .politica table { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .politica td, .politica th { text-align: left; border-bottom: 1px solid var(--linea); padding: .55rem .35rem; vertical-align: top; }
