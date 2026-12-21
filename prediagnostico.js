@@ -269,16 +269,17 @@ function iniciarPagina() {
     SECCIONES_INFORME, 'informe-historia-laboral.html',
     () => fetch('./informe-historia-laboral.html', { credentials: 'omit', redirect: 'error' }),
     () => !el('resultado').hidden);
+  const leerGuia = () => fetch('./como-obtener-y-leer-historia-laboral.html', { credentials: 'omit', redirect: 'error' });
   const cerrarGuia = panelLectura('guia', 'la guía de historia laboral',
     'Cómo obtener y leer mi historia laboral', 'Ocultar la guía de historia laboral',
     SECCIONES_GUIA, 'como-obtener-y-leer-historia-laboral.html',
-    () => fetch('./como-obtener-y-leer-historia-laboral.html', { credentials: 'omit', redirect: 'error' }),
+    leerGuia,
     () => !el('resultado').hidden && !el('guia').hidden);
   // El mismo texto, más corto, junto a la pregunta de las semanas.
   const cerrarTutorial = panelLectura('tutorial', 'los pasos para descargar su historia laboral',
     '¿No sabe cuántas semanas tiene? Vea cómo descargar su historia laboral', 'Ocultar los pasos',
     ['donde', 'claves'], 'como-obtener-y-leer-historia-laboral.html',
-    () => fetch('./como-obtener-y-leer-historia-laboral.html', { credentials: 'omit', redirect: 'error' }),
+    leerGuia,
     () => !el('paso').hidden && !el('tutorial').hidden,
     () => el('controles').querySelector('input') ?? el('pregunta'));
 
