@@ -38,11 +38,19 @@
 <noscript>Para calcular su orientación en este dispositivo, active JavaScript y recargue la página.</noscript>
 <div id="entrada" class="panel">
   <h2>Antes de empezar</h2>
-  <p>Esta guía usa las reglas generales actuales de Colombia. Si su caso corresponde a años anteriores, un régimen especial o una transición, pida una revisión individual.</p>
-  <p>Este prediagnóstico funciona solo en su navegador: lo que usted responda <strong>no se envía ni se guarda</strong> en ningún servidor, y la abogada no lo ve. Se borra al cerrar la página.</p>
-  <p>Al final podrá, si quiere, enviarle el resumen a la abogada Dariela Palencia por WhatsApp. Si lo hace, ella usará esos datos únicamente para responderle y orientarlo sobre su caso, según la <a href="politica-datos.html" target="_blank" rel="noopener">política de tratamiento de datos</a>. Usted puede conocer, actualizar, rectificar y pedir que se supriman sus datos, y revocar esta autorización, escribiendo a <!--dato:correo-->darielaabogada@gmail.com<!--fin:correo-->.</p>
-  <p>El resultado es <strong>orientación general</strong>: no es un concepto jurídico ni un cálculo definitivo de su pensión. <a href="politica-datos.html#aviso" target="_blank" rel="noopener">Leer aviso completo</a>.</p>
-  <label class="aceptacion"><input type="checkbox" id="datos" autocomplete="off"><span>Leí lo anterior y la política de tratamiento de datos, y autorizo el tratamiento de los datos que yo decida enviar.</span></label>
+  <ul class="claves">
+    <li><strong>Gratis y privado.</strong> Lo que usted responda <strong>no se envía ni se guarda</strong> y se borra al cerrar la página.</li>
+    <li><strong>Orientación general.</strong> No es un concepto jurídico ni un cálculo definitivo de su pensión.</li>
+    <li><strong>Usted decide.</strong> Al final podrá, si quiere, enviarle el resumen a la abogada por WhatsApp.</li>
+  </ul>
+  <details class="letra">
+    <summary>Leer el detalle antes de aceptar</summary>
+    <p>Esta guía usa las reglas generales actuales de Colombia. Si su caso corresponde a años anteriores, un régimen especial o una transición, pida una revisión individual.</p>
+    <p>Este prediagnóstico funciona solo en su navegador: sus respuestas no llegan a ningún servidor y la abogada no las ve.</p>
+    <p>Si al final le envía el resumen a la abogada Dariela Palencia por WhatsApp, ella usará esos datos únicamente para responderle y orientarlo sobre su caso, según la <a href="politica-datos.html" target="_blank" rel="noopener">política de tratamiento de datos</a>. Usted puede conocer, actualizar, rectificar y pedir que se supriman sus datos, y revocar esta autorización, escribiendo a <!--dato:correo-->darielaabogada@gmail.com<!--fin:correo-->.</p>
+    <p><a href="politica-datos.html#aviso" target="_blank" rel="noopener">Leer aviso completo</a>.</p>
+  </details>
+  <label class="aceptacion"><input type="checkbox" id="datos" autocomplete="off"><span>Leí lo anterior, su detalle y la política de tratamiento de datos, y autorizo el tratamiento de los datos que yo decida enviar.</span></label>
   <label class="aceptacion"><input type="checkbox" id="aviso" autocomplete="off"><span>Entiendo y acepto el alcance de esta orientación general.</span></label>
   <button id="empezar" type="button" class="boton" disabled>Empezar</button>
 </div>
@@ -66,16 +74,18 @@
     <p id="detalle"></p>
     <div id="fuentes"></div>
     <p id="cautela" class="nota"></p>
-    <p class="nota"><strong>Esto es orientación general, no un concepto jurídico.</strong> El resultado se basa solo en lo que usted respondió y en las reglas indicadas. No es un cálculo definitivo de su pensión ni reemplaza el estudio de su historia laboral. Antes de tomar una decisión, consulte con la abogada.</p>
+    <p class="nota"><strong>Esto es orientación general, no un concepto jurídico.</strong></p>
+    <details class="letra"><summary>Qué significa este aviso</summary><p>El resultado se basa solo en lo que usted respondió y en las reglas indicadas. No es un cálculo definitivo de su pensión ni reemplaza el estudio de su historia laboral. Antes de tomar una decisión, consulte con la abogada.</p></details>
   </div>
   <div class="panel">
     <h2>Consultar con Dariela</h2>
-    <label for="resumen">Revise el mensaje antes de compartirlo. Puede editarlo.</label>
-    <textarea id="resumen" rows="6" autocomplete="off" spellcheck="false" aria-describedby="error-resumen"></textarea>
-    <p class="nota">No incluya datos de salud, documentos ni información de menores. Al abrir WhatsApp compartirá el texto con ese servicio externo. Usted decide si lo envía.</p>
+    <p>Se abre WhatsApp con el resumen de sus respuestas ya escrito. Usted decide si lo envía.</p>
     <!--dato:whatsapp--><p id="pendiente" hidden>WhatsApp no está disponible.</p><!--fin:whatsapp-->
     <button type="button" class="boton" id="whatsapp" disabled>Abrir WhatsApp con el resumen</button>
     <p id="error-resumen" role="alert"></p>
+    <label for="resumen">Este es el mensaje. Puede editarlo antes de abrir WhatsApp.</label>
+    <textarea id="resumen" rows="4" autocomplete="off" spellcheck="false" aria-describedby="error-resumen"></textarea>
+    <p class="nota">No incluya datos de salud, documentos ni información de menores. WhatsApp es un servicio externo.</p>
   </div>
   <div class="panel" id="guia" hidden>
     <h2>Revise sus aportes</h2>
