@@ -1,0 +1,2111 @@
+{
+  "version": 1,
+  "fechaCorte": "2026-12-20",
+  "ultimaConsulta": "2026-12-20",
+  "revisarSistemaAntesDe": "2027-04-01",
+  "aviso": "Orientación general. No es concepto jurídico ni cálculo definitivo. Consulte a Dariela antes de decidir.",
+  "reglas": [
+    {
+      "id": "R-001",
+      "titulo": "Edad ordinaria en prima media (RPM)",
+      "queDice": "Para la pensión ordinaria se necesitan tanto la edad como las semanas. Ver R-002 y R-003.",
+      "aQuienAplica": "Afiliados al RPM bajo la Ley 100, sin régimen especial ni transición anterior.",
+      "valor": "Mujer ≥ 57 años cumplidos. Hombre ≥ 62 años cumplidos.",
+      "norma": "Ley 100 de 1993, art. 33.1, modificado por Ley 797 de 2003, art. 9.",
+      "sentencia": "No aplica al valor de edad.",
+      "vigenteDesde": "2014-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0797_2003.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«cincuenta y siete (57) años de edad para la mujer, y sesenta y dos (62) años para el hombre.»",
+      "revisadaPorDariela": false,
+      "rol": "R-001",
+      "aplicable": true,
+      "parametros": {
+        "edadMujer": 57,
+        "edadHombre": 62
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-002",
+      "titulo": "Semanas ordinarias en el RPM · base general",
+      "queDice": "El aumento gradual llegó a 1300 semanas en 2015. Desde 2026 se usa R-003 para mujeres.",
+      "aQuienAplica": "Hombres en el RPM ordinario desde 2015 y mujeres de 2015 a 2025.",
+      "valor": "≥ 1300 semanas. Para mujeres, solo hasta 2025-12-31.",
+      "norma": "Ley 100 de 1993, art. 33.2, modificado por Ley 797 de 2003, art. 9.",
+      "sentencia": "C-197 de 2023, 2023-06-01, efectos diferidos para mujeres.",
+      "vigenteDesde": "2015-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/c-197_2023.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«hasta llegar a 1.300 semanas en el año 2015.»",
+      "revisadaPorDariela": false,
+      "rol": "R-002",
+      "aplicable": true,
+      "parametros": {
+        "semanas": 1300
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-003",
+      "titulo": "RPM para mujeres · reducción gradual de semanas",
+      "queDice": "La Corte dispuso una reducción supletoria si el Congreso no establece el régimen indicado dentro del plazo. Se parte de 1300 semanas, se restan 50 en 2026 y otras 25 por año desde 2027, con piso de 1000.",
+      "aQuienAplica": "Mujeres bajo el art. 33 del RPM ordinario. Verificar la norma aplicable al año de causación y revisar R-012 a R-017 al cambiar el sistema.",
+      "valor": "2026 = 1250 semanas. Desde 2027, mínimo requerido = max(1000, 1250 − 25 × (año − 2026)). En 2027 da 1225. Usar solo si sigue aplicando la regla supletoria.",
+      "norma": "Ley 100 de 1993, art. 33.2, modificado por Ley 797 de 2003, art. 9.",
+      "sentencia": "C-197 de 2023, 2023-06-01, resolutivo primero.",
+      "vigenteDesde": "2026-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2023/C-197-23.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«se disminuirá en 50 semanas» […] «se disminuirá en 25 semanas cada año hasta llegar a 1000 semanas.»",
+      "revisadaPorDariela": false,
+      "rol": "R-003",
+      "aplicable": true,
+      "parametros": {
+        "piso": 1000,
+        "base": 1250,
+        "reduccionAnual": 25,
+        "anioBase": 2026,
+        "supletoria": true
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-004",
+      "titulo": "Ahorro individual (RAIS) · pensión por capital",
+      "queDice": "La edad se puede escoger si el capital financia la pensión exigida, incluido el bono pensional si procede. Pedir la proyección del fondo antes de concluir que falta capital.",
+      "aQuienAplica": "Afiliados al RAIS por la vía de capital suficiente.",
+      "valor": "Mesada > 110 % del salario mínimo mensual vigente al expedirse la Ley 100, actualizado anualmente por IPC del DANE. Sin edad ni semanas fijas por esta vía. Si falta proyección, remitir a revisión.",
+      "norma": "Ley 100 de 1993, arts. 64 y 151.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«a la edad que escojan» […] «superior al 110% del salario mínimo legal mensual vigente a la fecha de expedición de esta Ley»",
+      "revisadaPorDariela": false,
+      "rol": "R-004",
+      "aplicable": true,
+      "parametros": {
+        "porcentajeEstricto": 110
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-005",
+      "titulo": "RAIS · garantía de pensión mínima",
+      "queDice": "Si el ahorro no alcanza para financiar la pensión mínima, el Estado puede completar lo que falta cuando se cumplan edad y semanas. Revisar esta vía por separado de R-004.",
+      "aQuienAplica": "Afiliados al RAIS con capital insuficiente para la mínima.",
+      "valor": "Edad ≥ 62 años para hombres o ≥ 57 para mujeres. Mínimo 1150 semanas para hombres y, hasta 2025-12-31, para mujeres. Desde 2026 ver R-006 para ellas.",
+      "norma": "Ley 100 de 1993, arts. 65 y 151.",
+      "sentencia": "C-054 de 2024, 2024-02-22, efectos diferidos para mujeres.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/c-054_2024.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«sesenta y dos (62) años de edad si son hombres y cincuenta y siete (57) si son mujeres» […] «mil ciento cincuenta semanas (1.150)»",
+      "revisadaPorDariela": false,
+      "rol": "R-005",
+      "aplicable": true,
+      "parametros": {
+        "edadHombre": 62,
+        "edadMujer": 57,
+        "semanas": 1150
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-006",
+      "titulo": "RAIS para mujeres · reducción en la garantía mínima",
+      "queDice": "Si el Congreso no adopta las medidas indicadas en el plazo señalado, se restan 15 semanas por año desde 2026 a la base de 1150. Se conserva la edad de R-005.",
+      "aQuienAplica": "Mujeres en el RAIS que no financian la mínima, únicamente para la garantía estatal.",
+      "valor": "Desde 2026, mínimo requerido = max(1000, 1150 − 15 × (año − 2025)). En 2026 da 1135 y en 2027 da 1120. Usar solo si sigue aplicando la regla supletoria.",
+      "norma": "Ley 100 de 1993, art. 65.",
+      "sentencia": "C-054 de 2024, 2024-02-22, resolutivo segundo.",
+      "vigenteDesde": "2026-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2024/C-054-24.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«a partir del 1° de enero de 2026» […] «disminuirá en 15 cada año hasta llegar a 1000 semanas.»",
+      "revisadaPorDariela": false,
+      "rol": "R-006",
+      "aplicable": true,
+      "parametros": {
+        "piso": 1000,
+        "base": 1150,
+        "reduccionAnual": 15,
+        "anioBase": 2025,
+        "supletoria": true
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-018",
+      "titulo": "Indemnización sustitutiva de la pensión de vejez (RPM)",
+      "queDice": "Quien ya cumplió la edad de pensión, no alcanzó las semanas y declara que no puede seguir cotizando, puede pedir una suma única en lugar de la pensión. Antes de pedirla conviene revisar la historia laboral: recibirla puede cerrar otros caminos (ver R-027).",
+      "aQuienAplica": "Afiliados al régimen de prima media (Colpensiones) con la edad de R-001 cumplida y menos semanas que las de R-002 o R-003.",
+      "valor": "Edad de R-001 cumplida Y semanas por debajo del mínimo Y declaración de imposibilidad de seguir cotizando. No calcular el monto en el prediagnóstico.",
+      "norma": "Ley 100 de 1993, art. 37.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Las personas que habiendo cumplido la edad para obtener la pensión de vejez no hayan cotizado el mínimo de semanas exigidas, y declaren su imposibilidad de continuar cotizando, tendrán derecho a recibir, en sustitución, una indemnización»",
+      "revisadaPorDariela": false,
+      "rol": "R-018",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-019",
+      "titulo": "Devolución de saldos (RAIS)",
+      "queDice": "En un fondo privado, quien llega a la edad sin las semanas mínimas y sin capital suficiente para una pensión de al menos un salario mínimo puede pedir que le devuelvan lo ahorrado, o seguir cotizando.",
+      "aQuienAplica": "Afiliados al régimen de ahorro individual (fondos privados) que no cumplen R-004 ni R-005 (o R-006 para mujeres).",
+      "valor": "Edad de R-005 cumplida (62 hombre, 57 mujer) Y semanas por debajo del mínimo de la garantía Y capital insuficiente para una pensión de un salario mínimo. Opciones: devolución del capital con rendimientos y bono pensional si lo hay, o seguir cotizando.",
+      "norma": "Ley 100 de 1993, art. 66, en relación con el art. 65.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«no hayan acumulado el capital necesario para financiar una pensión por lo menos igual al salario mínimo, tendrán derecho a la devolución del capital acumulado en su cuenta de ahorro individual, incluidos los rendimientos financieros y el valor del bono pensional, si a éste hubiere lugar, o a continuar cotizando hasta alcanzar el derecho.»",
+      "revisadaPorDariela": false,
+      "rol": "R-019",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-020",
+      "titulo": "Invalidez · pérdida de capacidad laboral",
+      "queDice": "Para la pensión de invalidez de origen común la persona debe tener calificada una pérdida de capacidad laboral del 50 % o más. El prediagnóstico pregunta si existe dictamen; no lo reemplaza.",
+      "aQuienAplica": "Afiliados de ambos regímenes, invalidez de origen no laboral y no provocada intencionalmente.",
+      "valor": "Pérdida de capacidad laboral ≥ 50 %. Se necesita además R-021, R-023 o R-033.",
+      "norma": "Ley 100 de 1993, art. 38.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«se considera inválida la persona que por cualquier causa de origen no profesional, no provocada intencionalmente, hubiere perdido el 50% o más de su capacidad laboral.»",
+      "revisadaPorDariela": false,
+      "rol": "R-020",
+      "aplicable": true,
+      "parametros": {
+        "porcentajePCL": 50
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-021",
+      "titulo": "Invalidez · semanas exigidas",
+      "queDice": "Además de la calificación, se piden 50 semanas cotizadas en los tres años anteriores. En enfermedad se cuentan hacia atrás desde la fecha de estructuración; en accidente, desde el hecho que lo causó. La fidelidad al sistema ya no se exige (ver R-022).",
+      "aQuienAplica": "Afiliados de ambos regímenes con R-020 cumplida, que no estén en los casos más favorables de R-023 (jóvenes hasta 26 años) o R-033.",
+      "valor": "≥ 50 semanas dentro de los 3 años inmediatamente anteriores a la fecha de estructuración (enfermedad) o al hecho causante (accidente).",
+      "norma": "Ley 100 de 1993, art. 39, numerales 1 y 2, modificado por Ley 860 de 2003, art. 1.",
+      "sentencia": "C-428 de 2009 (ver R-022).",
+      "vigenteDesde": "2003-12-29 (fecha de publicación de la Ley 860 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Que haya cotizado cincuenta (50) semanas dentro de los últimos tres (3) años inmediatamente anteriores a la fecha de estructuración» […] «Que haya cotizado cincuenta (50) semanas dentro de los últimos tres (3) años inmediatamente anteriores al hecho causante de la misma»",
+      "revisadaPorDariela": false,
+      "rol": "R-021",
+      "aplicable": true,
+      "parametros": {
+        "semanas": 50,
+        "anios": 3
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-022",
+      "titulo": "Invalidez · la fidelidad al sistema no se exige",
+      "queDice": "La Corte Constitucional retiró el requisito de haber cotizado el 20 % del tiempo entre los 20 años de edad y la calificación. El prediagnóstico no lo pregunta ni lo aplica.",
+      "aQuienAplica": "Todos los casos de R-021.",
+      "valor": "No exigir fidelidad de cotización. Solo R-020 más R-021 (o R-023, o R-033).",
+      "norma": "Ley 860 de 2003, art. 1, numerales 1 y 2.",
+      "sentencia": "C-428 de 2009, 2009-07-01, resolutivos primero y segundo.",
+      "vigenteDesde": "2009-07-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2009/C-428-09.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«y su fidelidad de cotización para con el sistema sea al menos del veinte por ciento (20%) del tiempo transcurrido entre el momento en que cumplió veinte (20) años de edad y la fecha de la primera calificación del estado de invalidez» […] «la cual se declarará INEXEQUIBLE.»",
+      "revisadaPorDariela": false,
+      "rol": "R-022",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-023",
+      "titulo": "Invalidez · jóvenes hasta 26 años",
+      "queDice": "La ley pide menos semanas a los menores de 20 años: 26 en el último año. La Corte Constitucional ordenó aplicar esa regla, cuando sea más favorable, a toda la población joven, que por ahora llega hasta los 26 años de edad inclusive.",
+      "aQuienAplica": "Afiliados de ambos regímenes con R-020 cumplida y 26 años de edad o menos. Se compara con R-021 y R-033 y se usa la que más favorezca a la persona.",
+      "valor": "Edad ≤ 26 años (inclusive) Y ≥ 26 semanas cotizadas en el último año inmediatamente anterior al hecho causante de la invalidez o a su declaratoria. Ejemplo de comprobación: 24 años y 26 semanas en el último año cumple esta ficha aunque no tenga las 50 semanas de R-021. Si la persona tiene entre 20 y 26 años, el resumen lo dice y recomienda revisión de la abogada, porque el límite de edad depende de la jurisprudencia.",
+      "norma": "Ley 100 de 1993, art. 39, parágrafo 1, modificado por Ley 860 de 2003, art. 1.",
+      "sentencia": "C-020 de 2015, 2015-01-21, resolutivo único y fundamentos 60 y 61.",
+      "vigenteDesde": "2015-01-21",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2015/c-020-15.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los menores de veinte (20) años de edad sólo deberán acreditar que han cotizado veintiséis (26) semanas en el último año inmediatamente anterior al hecho causante de su invalidez o su declaratoria» […] «EN EL ENTENDIDO de que se aplique, en cuanto sea más favorable, a toda la población joven» […] «se debe aplicar a la población que tenga hasta 26 años de edad, inclusive.»",
+      "revisadaPorDariela": false,
+      "rol": "R-023",
+      "aplicable": true,
+      "parametros": {
+        "edadMaxima": 26,
+        "semanas": 26,
+        "anios": 1
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-024",
+      "titulo": "Invalidez en fondos privados (RAIS) · mismas reglas",
+      "queDice": "En el régimen de ahorro individual la invalidez se rige por las mismas normas que en prima media. El prediagnóstico usa R-020 a R-023 y R-033 para los dos regímenes.",
+      "aQuienAplica": "Afiliados al RAIS.",
+      "valor": "Aplicar R-020, R-021, R-022, R-023 y R-033 sin distinguir régimen.",
+      "norma": "Ley 100 de 1993, art. 69.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«El estado de invalidez, los requisitos para obtener la pensión de invalidez, el monto y el sistema de su calificación en el régimen de ahorro individual con solidaridad, se regirá por las disposiciones contenidas en los artículos»",
+      "revisadaPorDariela": false,
+      "rol": "R-024",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-025",
+      "titulo": "Sobrevivientes · cuándo se causa y semanas",
+      "queDice": "La familia tiene derecho si quien falleció ya era pensionado por vejez o invalidez, o si era afiliado y había cotizado 50 semanas en los tres años anteriores a su muerte. La fidelidad al sistema ya no se exige (ver R-026).",
+      "aQuienAplica": "Grupo familiar de un pensionado o de un afiliado fallecido, en ambos regímenes (ver R-031).",
+      "valor": "Fallecido pensionado por vejez o invalidez de origen común: sin requisito de semanas. Fallecido afiliado: ≥ 50 semanas dentro de los 3 años inmediatamente anteriores al fallecimiento. Si no las tiene, revisar R-027.",
+      "norma": "Ley 100 de 1993, art. 46, modificado por Ley 797 de 2003, art. 12.",
+      "sentencia": "C-556 de 2009 (ver R-026).",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los miembros del grupo familiar del pensionado por vejez o invalidez por riesgo común que fallezca y,» […] «siempre y cuando éste hubiere cotizado cincuenta semanas dentro de los tres últimos años inmediatamente anteriores al fallecimiento»",
+      "revisadaPorDariela": false,
+      "rol": "R-025",
+      "aplicable": true,
+      "parametros": {
+        "semanas": 50,
+        "anios": 3
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-026",
+      "titulo": "Sobrevivientes · la fidelidad al sistema no se exige",
+      "queDice": "La Corte Constitucional retiró los literales que pedían un porcentaje de fidelidad de cotización según la edad del afiliado fallecido. El prediagnóstico no los aplica.",
+      "aQuienAplica": "Todos los casos de afiliado fallecido de R-025.",
+      "valor": "No exigir fidelidad de cotización. Basta R-025 o R-027.",
+      "norma": "Ley 797 de 2003, art. 12, literales a) y b).",
+      "sentencia": "C-556 de 2009, 2009-08-20.",
+      "vigenteDesde": "2009-08-20",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2009/C-556-09.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Declarar INEXEQUIBLES los literales a) y b) del artículo 12 de la Ley 797 de 2003»",
+      "revisadaPorDariela": false,
+      "rol": "R-026",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-027",
+      "titulo": "Sobrevivientes · afiliado que ya tenía las semanas de vejez",
+      "queDice": "Si el afiliado fallecido ya había completado las semanas mínimas de la pensión de vejez en prima media y no había recibido indemnización sustitutiva ni devolución de saldos, su familia tiene derecho a la pensión de sobrevivientes aunque no tenga las 50 semanas recientes.",
+      "aQuienAplica": "Grupo familiar de un afiliado fallecido que no cumple las 50 semanas de R-025.",
+      "valor": "Semanas del fallecido ≥ mínimo de vejez del RPM (R-002 o R-003) Y sin indemnización sustitutiva (R-018) ni devolución de saldos (R-019) tramitada o recibida. Monto: no calcular en el prediagnóstico.",
+      "norma": "Ley 100 de 1993, art. 46, parágrafo 1, modificado por Ley 797 de 2003, art. 12.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«sin que haya tramitado o recibido una indemnización sustitutiva de la pensión de vejez o la devolución de saldos de que trata el artículo 66 de esta ley, los beneficiarios a que se refiere el numeral 2 de este artículo tendrán derecho a la pensión de sobrevivientes, en los términos de esta ley.»",
+      "revisadaPorDariela": false,
+      "rol": "R-027",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-028",
+      "titulo": "Sobrevivientes · cónyuge o compañero(a) permanente",
+      "queDice": "El cónyuge o compañero(a) recibe la pensión de por vida si tenía 30 años o más al fallecer el causante, o si tuvo hijos con él. Si tenía menos de 30 y no tuvo hijos con el causante, la recibe por un máximo de 20 años. Si el fallecido era pensionado, se exige además convivencia de al menos cinco años continuos antes de la muerte.",
+      "aQuienAplica": "Cónyuge o compañero(a) permanente sobreviviente. Los casos de convivencia simultánea o de separación de hecho se remiten a la abogada: la fuente marca esos apartes como condicionalmente exequibles.",
+      "valor": "Edad del beneficiario al fallecimiento ≥ 30, o con hijos del causante: vitalicia. < 30 y sin hijos con el causante: temporal, máximo 20 años. Fallecido pensionado: convivencia ≥ 5 años continuos anteriores a la muerte. La convivencia exigida cuando el fallecido era afiliado no se afirma aquí: remitir a revisión.",
+      "norma": "Ley 100 de 1993, art. 47, literales a) y b), modificado por Ley 797 de 2003, art. 13.",
+      "sentencia": "La fuente indica exequibilidad condicionada de las expresiones «compañera o compañero permanente» y del aparte sobre convivencia simultánea; sentencias pendientes de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«haya convivido con el fallecido no menos de cinco (5) años continuos con anterioridad a su muerte» […] «tenga menos de 30 años de edad, y no haya procreado hijos con este. La pensión temporal se pagará mientras el beneficiario viva y tendrá una duración máxima de 20 años.» […] «Si tiene hijos con el causante aplicará el literal a).»",
+      "revisadaPorDariela": false,
+      "rol": "R-028",
+      "aplicable": true,
+      "parametros": {
+        "edad": 30,
+        "aniosTemporal": 20,
+        "aniosConvivencia": 5
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-029",
+      "titulo": "Sobrevivientes · hijos",
+      "queDice": "Son beneficiarios los hijos menores de 18 años; los de 18 a 25 años que no pueden trabajar por estar estudiando y dependían económicamente del fallecido; y los hijos con invalidez que dependían de él, mientras dure la invalidez.",
+      "aQuienAplica": "Hijos del pensionado o afiliado fallecido. Los hijos de crianza tienen un literal propio (literal f, adicionado por la Ley 2388 de 2024) que no se detalla en esta ficha: remitir a la abogada.",
+      "valor": "Hijo < 18 años: beneficiario. Hijo de 18 a 25 años: incapacitado para trabajar por razón de sus estudios, con condición de estudiante acreditada, y dependiente económico del causante al momento de la muerte. Hijo con invalidez (criterio de R-020) y dependiente económico: sin límite de edad mientras subsista la invalidez. La fuente muestra tachados, por inexequibles, los apartes «y cumplan con el mínimo de condiciones académicas que establezca el Gobierno» y «esto es, que no tienen ingresos adicionales»: no se exigen.",
+      "norma": "Ley 100 de 1993, art. 47, literal c), modificado por Ley 797 de 2003, art. 13.",
+      "sentencia": "Apartes inexequibles según la fuente; sentencias pendientes de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los hijos menores de 18 años; los hijos mayores de 18 años y hasta los 25 años» […] «incapacitados para trabajar por razón de sus estudios y si dependían económicamente del causante al momento de su muerte, siempre y cuando acrediten debidamente su condición de estudiantes» […] «Para determinar cuando hay invalidez se aplicará el criterio previsto por el artículo 38 de la Ley 100 de 1993;»",
+      "revisadaPorDariela": false,
+      "rol": "R-029",
+      "aplicable": true,
+      "parametros": {
+        "mayoriaEdad": 18,
+        "edadMaximaEstudios": 25
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-030",
+      "titulo": "Sobrevivientes · padres y hermanos",
+      "queDice": "Si no hay cónyuge, compañero(a) ni hijos con derecho, la pensión puede corresponder a los padres que dependían económicamente del fallecido. Si tampoco hay padres con derecho, a los hermanos con invalidez que dependían de él.",
+      "aQuienAplica": "Padres y hermanos del pensionado o afiliado fallecido, en ese orden y solo a falta de los anteriores.",
+      "valor": "Padres: dependencia económica del causante, sin cónyuge, compañero(a) ni hijos con derecho. La fuente muestra tachada, por inexequible, la expresión «de forma total y absoluta»: no se exige dependencia total. Hermanos: con invalidez y dependencia económica, sin ninguno de los anteriores; la fuente marca este literal como condicionalmente exequible, por lo que se remite a revisión.",
+      "norma": "Ley 100 de 1993, art. 47, literales d) y e), modificado por Ley 797 de 2003, art. 13.",
+      "sentencia": "Aparte inexequible del literal d) y condicionamiento del literal e) según la fuente; sentencias pendientes de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«A falta de cónyuge, compañero o compañera permanente e hijos con derecho, serán beneficiarios los padres del causante si dependían económicamente» […] «A falta de cónyuge, compañero o compañera permanente, padres e hijos con derecho, serán beneficiarios los hermanos inválidos del causante si dependían económicamente de»",
+      "revisadaPorDariela": false,
+      "rol": "R-030",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-031",
+      "titulo": "Sobrevivientes en fondos privados (RAIS) · mismas reglas",
+      "queDice": "En el régimen de ahorro individual los requisitos de la pensión de sobrevivientes son los mismos de prima media, y los beneficiarios están descritos con el mismo texto. El prediagnóstico usa R-025 a R-030 para los dos regímenes.",
+      "aQuienAplica": "Grupo familiar de pensionados o afiliados fallecidos del RAIS.",
+      "valor": "Aplicar R-025 a R-030 sin distinguir régimen.",
+      "norma": "Ley 100 de 1993, arts. 73 y 74 (este último modificado por Ley 797 de 2003, art. 13).",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los requisitos para obtener la pensión de sobrevivientes en el régimen de capitalización individual con solidaridad así como su monto, se regirán por las disposiciones contenidas en los artículos»",
+      "revisadaPorDariela": false,
+      "rol": "R-031",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-032",
+      "titulo": "Traslado de régimen · permanencia mínima y últimos diez años",
+      "queDice": "Una persona solo puede cambiar de régimen una vez cada cinco años, y ya no puede cambiarse cuando le faltan diez años o menos para la edad de pensión. La ventana especial de traslado de la reforma ya venció (ver R-011).",
+      "aQuienAplica": "Afiliados de ambos regímenes que quieran pasar de Colpensiones a un fondo privado o al revés. Quienes vienen del régimen de transición o ya iniciaron un traslado se remiten a la abogada: la fuente marca la restricción como condicionalmente exequible y esa condición no se consultó en esta tarea.",
+      "valor": "Permanencia ≥ 5 años desde la última selección de régimen. Sin traslado si faltan 10 años o menos para la edad de R-001: con las edades vigentes, mujer con 47 años cumplidos o más y hombre con 52 años cumplidos o más (cálculo propio: 57 − 10 y 62 − 10).",
+      "norma": "Ley 100 de 1993, art. 13, literal e), modificado por Ley 797 de 2003, art. 2.",
+      "sentencia": "Exequibilidad condicionada según la fuente; sentencia pendiente de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la restricción de los diez años rige, según el texto, un año después de la vigencia de esa ley)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Una vez efectuada la selección inicial, estos sólo podrán trasladarse de régimen por una sola vez cada cinco (5) años, contados a partir de la selección inicial. Después de un (1) año de la vigencia de la presente ley, el afiliado no podrá trasladarse de régimen cuando le faltaren diez (10) años o menos para cumplir la edad para tener derecho a la pensión de vejez»",
+      "revisadaPorDariela": false,
+      "rol": "R-032",
+      "aplicable": true,
+      "parametros": {
+        "permanenciaAnios": 5,
+        "aniosBloqueo": 10
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-033",
+      "titulo": "Invalidez · quien ya tiene el 75 % de las semanas de vejez",
+      "queDice": "A quien ya cotizó al menos el 75 % de las semanas mínimas de la pensión de vejez solo se le piden 25 semanas en los últimos tres años, en lugar de 50.",
+      "aQuienAplica": "Afiliados de ambos regímenes con R-020 cumplida y semanas totales de al menos el 75 % del mínimo de vejez.",
+      "valor": "Semanas totales ≥ 75 % de las semanas mínimas de vejez Y ≥ 25 semanas en los últimos 3 años. Con el mínimo de 1300 semanas de R-002 el 75 % son 975 semanas (cálculo propio: 1300 × 0,75). Para mujeres, si el mínimo aplicable es el de R-003, el 75 % se calcula sobre ese mínimo y el caso se remite a revisión de la abogada.",
+      "norma": "Ley 100 de 1993, art. 39, parágrafo 2, modificado por Ley 860 de 2003, art. 1.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "2003-12-29 (fecha de publicación de la Ley 860 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Cuando el afiliado haya cotizado por lo menos el 75% de las semanas mínimas requeridas para acceder a la pensión de vejez, solo se requerirá que haya cotizado 25 semanas en los últimos tres (3) años.»",
+      "revisadaPorDariela": false,
+      "rol": "R-033",
+      "aplicable": true,
+      "parametros": {
+        "porcentajeSemanas": 75,
+        "semanas": 25,
+        "anios": 3
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-045",
+      "titulo": "Corrección de datos · reclamo de habeas data",
+      "queDice": "El titular o sus causahabientes pueden reclamar la corrección de datos ante el responsable o encargado. En caso de demora se deben comunicar las razones y la fecha de atención.",
+      "aQuienAplica": "Reclamo de corrección de datos personales sujeto a Ley 1581. Diferenciar de la decisión de reconocimiento de una prestación.",
+      "valor": "15 días hábiles desde el día siguiente al recibo del reclamo. Si no es posible atenderlo a tiempo, hasta 8 días hábiles siguientes al vencimiento inicial, previo informe.",
+      "norma": "Ley 1581 de 2012, arts. 15, numeral 3, y 30.",
+      "sentencia": "No aplica al plazo citado.",
+      "vigenteDesde": "2012-10-18",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_1581_2012.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«quince (15) días hábiles contados a partir del día siguiente a la fecha de su recibo.» […] «ocho (8) días hábiles siguientes al vencimiento»",
+      "revisadaPorDariela": false,
+      "rol": "R-045",
+      "aplicable": true,
+      "parametros": {
+        "dias": 15,
+        "diasProrroga": 8
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-046",
+      "titulo": "Mora patronal · cobro de aportes",
+      "queDice": "Si el empleador incumple su obligación de aportar, la administradora debe gestionar el cobro. La persona afiliada puede solicitar que le informen qué hizo la entidad.",
+      "aQuienAplica": "Trabajadores dependientes afiliados y administradoras de ambos regímenes.",
+      "valor": "Verificar empleador, períodos y gestiones. El recaudo corresponde a la administradora.",
+      "norma": "Ley 100 de 1993, arts. 22, 24 y 151.",
+      "sentencia": "SU-068 de 2022, 2022-02-24.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2022/SU068-22.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Corresponde a las entidades administradoras de los diferentes regímenes adelantar las acciones de cobro»",
+      "revisadaPorDariela": false,
+      "rol": "R-046",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-047",
+      "titulo": "Mora patronal · cómputo de períodos",
+      "queDice": "Cuando la administradora se allana a la mora por cobro negligente o aceptación tardía, debe contar los períodos correspondientes. Si hay dudas fundadas sobre la relación laboral, revisar las pruebas de cada período.",
+      "aQuienAplica": "Trabajador dependiente afiliado con vínculo laboral acreditado durante la mora. Distinguir de falta de afiliación, retiro o vacíos sin soporte.",
+      "valor": "Computar los tiempos en mora bajo los supuestos indicados. Sin inclusión automática de todo vacío ni exigencia de cobro previo al afiliado.",
+      "norma": "Ley 100 de 1993, arts. 22 y 24.",
+      "sentencia": "SU-068 de 2022, 2022-02-24.",
+      "vigenteDesde": "2022-02-24",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2022/SU068-22.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«contabilizar los tiempos en mora patronal»",
+      "revisadaPorDariela": false,
+      "rol": "R-047",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-048",
+      "titulo": "Historia laboral · exactitud y corrección",
+      "queDice": "La administradora debe mantener información fiable y contestar de manera completa las solicitudes de corrección. La sola mora patronal no permite eliminar semanas.",
+      "aQuienAplica": "Afiliados con inconsistencias en su historia laboral. Para períodos laborados en mora, verificar R-046 y R-047.",
+      "valor": "Solicitar verificación por período y respuesta completa. No trasladar al afiliado la gestión del cobro del empleador.",
+      "norma": "Ley 100 de 1993, art. 24. Ley 1581 de 2012, art. 15.",
+      "sentencia": "T-185 de 2026, 2026-06-19, fundamentos 61 y 62.",
+      "vigenteDesde": "2026-06-19",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2026/T-185-26.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«responder de manera completa las solicitudes de corrección» […] «no es admisible suprimir semanas de cotización por la sola existencia de mora patronal.»",
+      "revisadaPorDariela": false,
+      "rol": "R-048",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-049",
+      "titulo": "Semana cotizada · días calendario",
+      "queDice": "Una semana cotizada equivale a siete días calendario. Para estimar la duración de un período, diferencie los días respaldados por aportes de los que aún se investigan.",
+      "aQuienAplica": "Conteo de semanas en el marco del artículo 33 de la Ley 100. Para la historia laboral, verificar los períodos que reconoce la administradora.",
+      "valor": "1 semana cotizada = 7 días calendario. Para contrastar un período, dividir los días acreditados entre 7 sin redondear al alza ni duplicar días coincidentes. El conteo definitivo corresponde a la administradora.",
+      "norma": "Ley 100 de 1993, art. 33, parágrafo 2, modificado por la Ley 797 de 2003, art. 9. Vigencia de la modificación según art. 24 de la Ley 797.",
+      "sentencia": "No se usa una sentencia para la equivalencia citada.",
+      "vigenteDesde": "2003-01-29",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0797_2003.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«de siete (7) días calendario.»",
+      "revisadaPorDariela": false,
+      "rol": "R-049",
+      "aplicable": true,
+      "parametros": {
+        "diasSemana": 7
+      },
+      "requiereRevisionIndividual": false
+    }
+  ],
+  "relevos": [],
+  "excluidas": [
+    {
+      "id": "R-007",
+      "titulo": "Transición histórica · acceso al régimen anterior",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-008",
+      "titulo": "Transición histórica · prórroga excepcional",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-009",
+      "titulo": "Reforma · suspensión histórica y excepciones",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-010",
+      "titulo": "Selección inicial de administradora complementaria",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-011",
+      "titulo": "Oportunidad especial de traslado · plazo original",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-012",
+      "titulo": "Reforma · vigencia de la ley y comienzo del sistema",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-013",
+      "titulo": "Reforma · disposiciones devueltas a la Cámara",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-014",
+      "titulo": "Reforma · suspensión de términos judiciales",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-015",
+      "titulo": "Reforma · incidente de impacto fiscal",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-016",
+      "titulo": "Reforma · respuesta a Colpensiones",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-017",
+      "titulo": "Transición del nuevo sistema · umbral futuro",
+      "motivo": "futura"
+    },
+    {
+      "id": "R-034",
+      "titulo": "Petición · respuesta de fondo",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-035",
+      "titulo": "Petición · destinatarios privados",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-036",
+      "titulo": "Petición · término general",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-037",
+      "titulo": "Petición · documentos e información",
+      "motivo": "suspendida, sin vigencia o en discusión"
+    },
+    {
+      "id": "R-038",
+      "titulo": "Petición · consulta a la autoridad",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-039",
+      "titulo": "Petición · cómputo de días y meses",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-040",
+      "titulo": "Petición · ampliación excepcional",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-041",
+      "titulo": "Petición pensional · información sobre el trámite",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-042",
+      "titulo": "Reconocimiento de vejez e invalidez · decisión",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-043",
+      "titulo": "Reconocimiento de sobrevivientes · término especial",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-044",
+      "titulo": "Trámites de pago de mesadas",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-050",
+      "titulo": "Indemnización sustitutiva y devolución de saldos · decisión",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-051",
+      "titulo": "Poder especial · documento privado y asuntos determinados",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-052",
+      "titulo": "Poder especial ante la administración · sin presunción de autenticidad",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-053",
+      "titulo": "Poder para actuación judicial · mensaje de datos",
+      "motivo": "nueva ficha pendiente de integración"
+    }
+  ],
+  "flujo": {
+    "variables": {
+      "edadRPM": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        "#R-001.edadMujer",
+        "#R-001.edadHombre"
+      ],
+      "edadRAIS": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        "#R-005.edadMujer",
+        "#R-005.edadHombre"
+      ],
+      "minimoRPM": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        [
+          "max",
+          "#R-003.piso",
+          [
+            "-",
+            "#R-003.base",
+            [
+              "*",
+              "#R-003.reduccionAnual",
+              [
+                "-",
+                "$anio",
+                "#R-003.anioBase"
+              ]
+            ]
+          ]
+        ],
+        "#R-002.semanas"
+      ],
+      "minimoRAIS": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        [
+          "max",
+          "#R-006.piso",
+          [
+            "-",
+            "#R-006.base",
+            [
+              "*",
+              "#R-006.reduccionAnual",
+              [
+                "-",
+                "$anio",
+                "#R-006.anioBase"
+              ]
+            ]
+          ]
+        ],
+        "#R-005.semanas"
+      ],
+      "faltanRPM": [
+        "max",
+        0,
+        [
+          "-",
+          "$minimoRPM",
+          "@semanas"
+        ]
+      ],
+      "faltanRAIS": [
+        "max",
+        0,
+        [
+          "-",
+          "$minimoRAIS",
+          "@semanas"
+        ]
+      ],
+      "metaEspecial": [
+        "/",
+        [
+          "*",
+          "$minimoRPM",
+          "#R-033.porcentajeSemanas"
+        ],
+        100
+      ],
+      "distancia": [
+        "-",
+        "$edadRPM",
+        "@edad"
+      ],
+      "faltanPermanencia": [
+        "-",
+        "#R-032.permanenciaAnios",
+        "@aniosPermanencia"
+      ],
+      "faltanInvalidez": [
+        "-",
+        "#R-021.semanas",
+        "@semanasTresAnios"
+      ],
+      "maxTresAniosInvalidez": [
+        "/",
+        [
+          "-",
+          [
+            "*",
+            365,
+            "#R-021.anios"
+          ],
+          -1
+        ],
+        "#R-049.diasSemana"
+      ],
+      "maxUnAnioJoven": [
+        "/",
+        [
+          "-",
+          [
+            "*",
+            365,
+            "#R-023.anios"
+          ],
+          -1
+        ],
+        "#R-049.diasSemana"
+      ],
+      "maxTresAniosFamilia": [
+        "/",
+        [
+          "-",
+          [
+            "*",
+            365,
+            "#R-025.anios"
+          ],
+          -1
+        ],
+        "#R-049.diasSemana"
+      ],
+      "maxSemanasVida": [
+        "/",
+        [
+          "*",
+          [
+            "-",
+            "@edad",
+            -1
+          ],
+          366
+        ],
+        "#R-049.diasSemana"
+      ]
+    },
+    "nodos": {
+      "inicio": {
+        "campo": "motivo",
+        "titulo": "¿Qué quiere revisar?",
+        "siguiente": "entrada",
+        "opciones": [
+          [
+            "vejez",
+            "Pensión de vejez y semanas"
+          ],
+          [
+            "invalidez",
+            "Pensión de invalidez"
+          ],
+          [
+            "sobrevivientes",
+            "Pensión de sobrevivientes"
+          ],
+          [
+            "traslado",
+            "Traslado de régimen"
+          ],
+          [
+            "historia",
+            "Semanas o pagos que no aparecen en mi historia laboral"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "entrada": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "historia"
+        ],
+        "cumple": "tieneHistoria",
+        "otro": "regimen",
+        "usar": []
+      },
+      "regimen": {
+        "campo": "regimen",
+        "titulo": "¿En qué régimen está la persona afiliada o pensionada?",
+        "siguiente": "ruta",
+        "opciones": [
+          [
+            "RPM",
+            "Colpensiones · prima media"
+          ],
+          [
+            "RAIS",
+            "Fondo privado · ahorro individual"
+          ],
+          [
+            null,
+            "No lo sé o tengo un régimen especial"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "ruta": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "vejez"
+        ],
+        "cumple": "via",
+        "otro": "otra",
+        "usar": []
+      },
+      "otra": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "invalidez"
+        ],
+        "cumple": "origen",
+        "otro": "familia",
+        "usar": []
+      },
+      "familia": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "sobrevivientes"
+        ],
+        "cumple": "fallecido",
+        "otro": "sexoTraslado",
+        "usar": []
+      },
+      "via": {
+        "condicion": [
+          "=",
+          "@regimen",
+          "RAIS"
+        ],
+        "cumple": "capital",
+        "otro": "sexoRPM",
+        "usar": []
+      },
+      "sexoRPM": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "edadRPM",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "edadRPM": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años cumplidos tiene?",
+        "siguiente": "historiaRPM",
+        "ayuda": "Escriba solo los años, sin fecha de nacimiento.",
+        "entero": true
+      },
+      "historiaRPM": {
+        "campo": "semanas",
+        "titulo": "¿Cuántas semanas tiene cotizadas en total?",
+        "siguiente": "validarVejezRPM",
+        "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
+        "entero": false
+      },
+      "validarVejezRPM": {
+        "condicion": [
+          ">",
+          "@semanas",
+          "$maxSemanasVida"
+        ],
+        "cumple": "contradiccionVejez",
+        "otro": "umbralEdad",
+        "usar": []
+      },
+      "contradiccionVejez": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas totales indicadas superan el tiempo calendario posible para la edad informada (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Revise que no haya un error de escritura en la edad o en las semanas; use Volver para corregir el dato o pida revisión a Dariela con su historia laboral.",
+        "usar": []
+      },
+      "umbralEdad": {
+        "condicion": [
+          ">=",
+          "@edad",
+          "$edadRPM"
+        ],
+        "cumple": "umbralSemanas",
+        "otro": "sinEdad",
+        "usar": [
+          "R-001",
+          [
+            "si",
+            [
+              "=",
+              "@sexo",
+              "mujer"
+            ],
+            "R-003",
+            "R-002"
+          ]
+        ]
+      },
+      "umbralSemanas": {
+        "condicion": [
+          ">=",
+          "@semanas",
+          "$minimoRPM"
+        ],
+        "cumple": "ordinaria",
+        "otro": "continuar",
+        "usar": []
+      },
+      "sinEdad": {
+        "resultado": "falta_edad",
+        "titulo": "Aún falta cumplir la edad",
+        "detalle": "Edad de referencia de {edadRPM} años. Semanas requeridas para el año consultado, {minimoRPM}. Semanas pendientes, {faltanRPM}. Revise su historia laboral y confirme si hay aportes que no aparecen.",
+        "usar": []
+      },
+      "ordinaria": {
+        "resultado": "cumple_umbral_ordinario",
+        "titulo": "Alcanza los umbrales ordinarios",
+        "detalle": "Edad de referencia de {edadRPM} años. Semanas requeridas para el año consultado, {minimoRPM}. Pida a Dariela que contraste su historia laboral con los requisitos antes de presentar una solicitud.",
+        "usar": []
+      },
+      "continuar": {
+        "campo": "puedeSeguirCotizando",
+        "titulo": "¿Puede continuar cotizando?",
+        "siguiente": "puede",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": "",
+        "usar": [
+          "R-018"
+        ]
+      },
+      "puede": {
+        "condicion": [
+          "=",
+          "@puedeSeguirCotizando",
+          false
+        ],
+        "cumple": "declaracion",
+        "otro": "incompletas",
+        "usar": []
+      },
+      "declaracion": {
+        "campo": "declaraImposibilidad",
+        "titulo": "¿Declara que le es imposible seguir cotizando?",
+        "siguiente": "imposibilidad",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": "Esta respuesta solo sirve para orientarle. Aquí no presenta una declaración formal."
+      },
+      "imposibilidad": {
+        "condicion": [
+          "=",
+          "@declaraImposibilidad",
+          true
+        ],
+        "cumple": "indemnizacion",
+        "otro": "incompletas",
+        "usar": []
+      },
+      "incompletas": {
+        "resultado": "faltan_semanas",
+        "titulo": "Faltan semanas por acreditar",
+        "detalle": "Le faltan {faltanRPM} de {minimoRPM} semanas. Revise su historia laboral y confirme si hay aportes que no aparecen. Si no puede seguir cotizando, consulte antes de tomar una decisión.",
+        "usar": []
+      },
+      "indemnizacion": {
+        "resultado": "revisar_indemnizacion",
+        "titulo": "Revise la indemnización sustitutiva",
+        "detalle": "Le faltan {faltanRPM} de {minimoRPM} semanas y señala que no puede seguir cotizando. Antes de solicitar un pago único, revise con Dariela los períodos faltantes y las consecuencias.",
+        "usar": []
+      },
+      "capital": {
+        "campo": "capitalSuficiente",
+        "titulo": "¿Su fondo confirmó que el capital le permite pensionarse por ahorro propio?",
+        "siguiente": "suficiente",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": "Consulte la proyección del fondo. No escriba el saldo de su cuenta.",
+        "admiteNulo": true,
+        "usar": [
+          "R-004"
+        ]
+      },
+      "suficiente": {
+        "condicion": [
+          "=",
+          "@capitalSuficiente",
+          true
+        ],
+        "cumple": "porCapital",
+        "otro": "conoceCapital",
+        "usar": []
+      },
+      "conoceCapital": {
+        "condicion": [
+          "=",
+          "@capitalSuficiente",
+          false
+        ],
+        "cumple": "minima",
+        "otro": "proyeccion",
+        "usar": []
+      },
+      "porCapital": {
+        "resultado": "revisar_pension_por_capital",
+        "titulo": "Revise la pensión por capital",
+        "detalle": "El fondo indica que puede financiar la pensión. Solicite la proyección por escrito y verifique el bono pensional si corresponde.",
+        "usar": []
+      },
+      "proyeccion": {
+        "resultado": "pedir_proyeccion",
+        "titulo": "Pida la proyección al fondo",
+        "detalle": "Hace falta saber qué pensión financia su ahorro, incluido el bono si corresponde. Las semanas por sí solas no permiten concluirlo.",
+        "usar": [
+          "R-004"
+        ]
+      },
+      "minima": {
+        "campo": "financiaMinima",
+        "titulo": "¿El ahorro permite financiar al menos la pensión mínima?",
+        "siguiente": "montoMinimo",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "montoMinimo": {
+        "condicion": [
+          "=",
+          "@financiaMinima",
+          false
+        ],
+        "cumple": "sexoRAIS",
+        "otro": "proyeccion",
+        "usar": []
+      },
+      "sexoRAIS": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "edadRAIS",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "edadRAIS": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años cumplidos tiene?",
+        "siguiente": "historiaRAIS",
+        "ayuda": "Escriba solo los años, sin fecha de nacimiento.",
+        "entero": true
+      },
+      "historiaRAIS": {
+        "campo": "semanas",
+        "titulo": "¿Cuántas semanas tiene cotizadas en total?",
+        "siguiente": "validarVejezRAIS",
+        "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
+        "entero": false
+      },
+      "validarVejezRAIS": {
+        "condicion": [
+          ">",
+          "@semanas",
+          "$maxSemanasVida"
+        ],
+        "cumple": "contradiccionVejez",
+        "otro": "accesoGarantia",
+        "usar": []
+      },
+      "accesoGarantia": {
+        "condicion": [
+          ">=",
+          "@edad",
+          "$edadRAIS"
+        ],
+        "cumple": "semanasGarantia",
+        "otro": "faltaEdadRAIS",
+        "usar": [
+          "R-005",
+          [
+            "si",
+            [
+              "=",
+              "@sexo",
+              "mujer"
+            ],
+            "R-006",
+            "R-005"
+          ]
+        ]
+      },
+      "faltaEdadRAIS": {
+        "resultado": "falta_edad",
+        "titulo": "Aún falta cumplir la edad de la garantía",
+        "detalle": "La edad de referencia es {edadRAIS} años. Faltan {faltanRAIS} semanas para el mínimo de {minimoRAIS}. Pida una proyección actualizada.",
+        "usar": []
+      },
+      "semanasGarantia": {
+        "condicion": [
+          ">=",
+          "@semanas",
+          "$minimoRAIS"
+        ],
+        "cumple": "garantia",
+        "otro": "devolucion",
+        "usar": []
+      },
+      "garantia": {
+        "resultado": "revisar_garantia_minima",
+        "titulo": "Puede revisar la garantía de pensión mínima",
+        "detalle": "Con la información indicada alcanza la edad de {edadRAIS} años y el mínimo de {minimoRAIS} semanas. El fondo debe confirmar la insuficiencia del capital.",
+        "usar": []
+      },
+      "devolucion": {
+        "resultado": "devolucion_o_continuar",
+        "titulo": "Compare las dos alternativas",
+        "detalle": "Le faltan {faltanRAIS} de {minimoRAIS} semanas y su capital no financiaría la mínima. Revise con la abogada la devolución de saldos o la opción de seguir cotizando.",
+        "usar": [
+          "R-019"
+        ]
+      },
+      "sexoTraslado": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "edadTraslado",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "edadTraslado": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años cumplidos tiene?",
+        "siguiente": "permanencia",
+        "ayuda": "Escriba solo los años, sin fecha de nacimiento.",
+        "entero": true
+      },
+      "permanencia": {
+        "campo": "aniosPermanencia",
+        "titulo": "¿Cuántos años completos han pasado desde la última elección de régimen?",
+        "siguiente": "validarTraslado",
+        "ayuda": "Verifique la fecha en su certificado de afiliación.",
+        "entero": true
+      },
+      "validarTraslado": {
+        "condicion": [
+          ">",
+          "@aniosPermanencia",
+          "@edad"
+        ],
+        "cumple": "contradiccionTraslado",
+        "otro": "bloqueo",
+        "usar": [
+          "R-032"
+        ]
+      },
+      "contradiccionTraslado": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Los años completos de permanencia indicados superan la edad informada. Verifique si escribió un año calendario en lugar de los años transcurridos; use Volver para corregir el dato o pida revisión a Dariela con su certificado de afiliación.",
+        "usar": []
+      },
+      "bloqueo": {
+        "condicion": [
+          ">=",
+          "#R-032.aniosBloqueo",
+          "$distancia"
+        ],
+        "cumple": "restringido",
+        "otro": "plazo",
+        "usar": [
+          "R-001",
+          "R-032"
+        ]
+      },
+      "restringido": {
+        "resultado": "restriccion_traslado_ordinario",
+        "titulo": "Hay una restricción por edad",
+        "detalle": "Faltan {#R-032.aniosBloqueo} años o menos para la edad de referencia, o ya la alcanzó. Revise con Dariela si hay una excepción o una solicitud anterior.",
+        "usar": []
+      },
+      "plazo": {
+        "condicion": [
+          ">=",
+          "@aniosPermanencia",
+          "#R-032.permanenciaAnios"
+        ],
+        "cumple": "evaluarTraslado",
+        "otro": "esperarPlazo",
+        "usar": []
+      },
+      "esperarPlazo": {
+        "resultado": "falta_permanencia",
+        "titulo": "Falta tiempo de permanencia",
+        "detalle": "Con los años completos informados aún no alcanza {#R-032.permanenciaAnios} años en el régimen. Confirme la fecha exacta y la cercanía a la edad de pensión.",
+        "usar": []
+      },
+      "evaluarTraslado": {
+        "resultado": "revisar_traslado_ordinario",
+        "titulo": "Puede estudiar el traslado ordinario",
+        "detalle": "Supera los filtros iniciales de edad y permanencia. Antes de decidir, compare las proyecciones de ambos regímenes con la abogada.",
+        "usar": []
+      },
+      "origen": {
+        "campo": "origen",
+        "titulo": "¿Qué origen indica el dictamen?",
+        "siguiente": "esComun",
+        "opciones": [
+          [
+            "enfermedad común",
+            "Enfermedad de origen común"
+          ],
+          [
+            "accidente común",
+            "Accidente de origen común"
+          ],
+          [
+            "laboral",
+            "Origen laboral"
+          ],
+          [
+            null,
+            "No tengo dictamen o prefiero omitirlo"
+          ]
+        ],
+        "ayuda": "Responder sobre salud es voluntario. No indique diagnósticos ni nombres."
+      },
+      "esComun": {
+        "condicion": [
+          "=",
+          "@origen",
+          "laboral"
+        ],
+        "cumple": "laboral",
+        "otro": "porcentaje",
+        "usar": [
+          "R-020",
+          [
+            "si",
+            [
+              "=",
+              "@regimen",
+              "RAIS"
+            ],
+            "R-024",
+            null
+          ]
+        ]
+      },
+      "laboral": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Estas reglas corresponden al origen común. Pida orientación específica con su dictamen de origen laboral.",
+        "usar": []
+      },
+      "porcentaje": {
+        "campo": "pcl",
+        "titulo": "¿Qué porcentaje de pérdida de capacidad laboral señala el dictamen?",
+        "siguiente": "umbralPCL",
+        "ayuda": "Es opcional. Indique el porcentaje sin el signo %.",
+        "entero": false,
+        "maximo": 100
+      },
+      "umbralPCL": {
+        "condicion": [
+          ">=",
+          "@pcl",
+          "#R-020.porcentajePCL"
+        ],
+        "cumple": "periodo",
+        "otro": "pclBaja",
+        "usar": []
+      },
+      "pclBaja": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "El porcentaje indicado está por debajo del {#R-020.porcentajePCL} %. Revise con la abogada el dictamen y las opciones para su caso.",
+        "usar": []
+      },
+      "periodo": {
+        "campo": "semanasTresAnios",
+        "titulo": "¿Cuántas semanas cotizó en los {#R-021.anios} años anteriores?",
+        "siguiente": "validarTresAniosInvalidez",
+        "ayuda": "Para enfermedad cuente desde la fecha de estructuración hacia atrás. Para accidente, desde el día del hecho hacia atrás.",
+        "entero": false
+      },
+      "validarTresAniosInvalidez": {
+        "condicion": [
+          ">",
+          "@semanasTresAnios",
+          "$maxTresAniosInvalidez"
+        ],
+        "cumple": "contradiccionTresAniosInvalidez",
+        "otro": "invalidez",
+        "usar": [
+          "R-021"
+        ]
+      },
+      "contradiccionTresAniosInvalidez": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas para los últimos {#R-021.anios} años superan el tiempo calendario posible de ese período (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Revise si escribió las semanas totales por error; use Volver para corregir el dato o pida revisión a Dariela con su historia laboral.",
+        "usar": []
+      },
+      "invalidez": {
+        "condicion": [
+          ">=",
+          "@semanasTresAnios",
+          "#R-021.semanas"
+        ],
+        "cumple": "invalidezGeneral",
+        "otro": "edadJoven",
+        "usar": [
+          "R-021"
+        ]
+      },
+      "invalidezGeneral": {
+        "resultado": "cumple_umbral_invalidez",
+        "titulo": "Alcanza los umbrales generales de invalidez",
+        "detalle": "Los datos alcanzan el {#R-020.porcentajePCL} % de pérdida de capacidad y las {#R-021.semanas} semanas requeridas. Conviene verificar el dictamen, el origen y las fechas de los aportes.",
+        "usar": [
+          "R-022"
+        ]
+      },
+      "edadJoven": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años tenía al producirse la invalidez?",
+        "siguiente": "esJoven",
+        "ayuda": "Si las fechas del dictamen generan duda, solicite revisión.",
+        "entero": true
+      },
+      "esJoven": {
+        "condicion": [
+          ">=",
+          "#R-023.edadMaxima",
+          "@edad"
+        ],
+        "cumple": "periodoJoven",
+        "otro": "sexoEspecial",
+        "usar": []
+      },
+      "periodoJoven": {
+        "campo": "semanasUltimoAnio",
+        "titulo": "¿Cuántas semanas cotizó en el último año?",
+        "siguiente": "validarUnAnioJoven",
+        "ayuda": "Cuente el año inmediatamente anterior al hecho o a la declaración de invalidez. Si hay duda sobre el período, solicite revisión.",
+        "entero": false,
+        "usar": [
+          "R-023"
+        ]
+      },
+      "validarUnAnioJoven": {
+        "condicion": [
+          ">",
+          "@semanasUltimoAnio",
+          "$maxUnAnioJoven"
+        ],
+        "cumple": "contradiccionUnAnioJoven",
+        "otro": "semanasJoven",
+        "usar": []
+      },
+      "contradiccionUnAnioJoven": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas para el último año superan el tiempo calendario posible de {#R-023.anios} año (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Use Volver para corregir el dato o pida revisión a Dariela con su historia laboral.",
+        "usar": []
+      },
+      "semanasJoven": {
+        "condicion": [
+          ">=",
+          "@semanasUltimoAnio",
+          "#R-023.semanas"
+        ],
+        "cumple": "joven",
+        "otro": "sexoEspecial",
+        "usar": []
+      },
+      "joven": {
+        "resultado": "revisar_regla_joven",
+        "titulo": "Revise la regla más favorable para jóvenes",
+        "detalle": "Aunque faltan {faltanInvalidez} semanas para la regla general, podría aplicar la de {#R-023.semanas} semanas del último año. Verifique la edad y la fecha de referencia con Dariela.",
+        "usar": []
+      },
+      "sexoEspecial": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "historiaEspecial",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "historiaEspecial": {
+        "campo": "semanas",
+        "titulo": "¿Cuántas semanas tiene cotizadas en total?",
+        "siguiente": "validarSemanasInvalidez",
+        "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
+        "entero": false
+      },
+      "validarSemanasInvalidez": {
+        "condicion": [
+          "o",
+          [
+            ">",
+            "@semanasTresAnios",
+            "@semanas"
+          ],
+          [
+            "y",
+            [
+              ">=",
+              "#R-023.edadMaxima",
+              "@edad"
+            ],
+            [
+              ">",
+              "@semanasUltimoAnio",
+              "@semanas"
+            ]
+          ]
+        ],
+        "cumple": "contradiccionSemanasInvalidez",
+        "otro": "especial",
+        "usar": []
+      },
+      "contradiccionSemanasInvalidez": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas en un período reciente superan las semanas totales cotizadas. Como el período reciente forma parte del total, revise ambas cifras en su historia laboral, use Volver para corregirlas o pida revisión a Dariela.",
+        "usar": [
+          "R-033",
+          "R-049"
+        ]
+      },
+      "especial": {
+        "condicion": [
+          "y",
+          [
+            ">=",
+            "@semanasTresAnios",
+            "#R-033.semanas"
+          ],
+          [
+            ">=",
+            "@semanas",
+            "$metaEspecial"
+          ]
+        ],
+        "cumple": "tresCuartos",
+        "otro": "faltanInvalidez",
+        "usar": [
+          [
+            "si",
+            [
+              "=",
+              "@sexo",
+              "mujer"
+            ],
+            "R-003",
+            "R-002"
+          ],
+          "R-033"
+        ]
+      },
+      "tresCuartos": {
+        "resultado": "revisar_regla_75",
+        "titulo": "Revise la alternativa por semanas acumuladas",
+        "detalle": "Alcanzaría {metaEspecial} semanas acumuladas y {#R-033.semanas} recientes. Confirme con Dariela qué mínimo de vejez corresponde a la fecha del caso.",
+        "usar": []
+      },
+      "faltanInvalidez": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Faltan {faltanInvalidez} semanas para el criterio general. Verifique las fechas, los aportes y la posibilidad de una regla especial.",
+        "usar": []
+      },
+      "fallecido": {
+        "campo": "fallecido",
+        "titulo": "¿La persona fallecida ya recibía una pensión?",
+        "siguiente": "pensionado",
+        "opciones": [
+          [
+            "pensionado por vejez",
+            "Sí, de vejez"
+          ],
+          [
+            "pensionado por invalidez común",
+            "Sí, de invalidez de origen común"
+          ],
+          [
+            "afiliado",
+            "No, estaba afiliada"
+          ],
+          [
+            null,
+            "Otra situación o no lo sé"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "pensionado": {
+        "condicion": [
+          "=",
+          "@fallecido",
+          "afiliado"
+        ],
+        "cumple": "historiaFamilia",
+        "otro": "parentesco",
+        "usar": [
+          "R-025",
+          [
+            "si",
+            [
+              "=",
+              "@regimen",
+              "RAIS"
+            ],
+            "R-031",
+            null
+          ]
+        ]
+      },
+      "historiaFamilia": {
+        "campo": "semanasTresAnios",
+        "titulo": "¿Cuántas semanas cotizó en los {#R-025.anios} años anteriores al fallecimiento?",
+        "siguiente": "validarTresAniosFamilia",
+        "ayuda": "",
+        "entero": false
+      },
+      "validarTresAniosFamilia": {
+        "condicion": [
+          ">",
+          "@semanasTresAnios",
+          "$maxTresAniosFamilia"
+        ],
+        "cumple": "contradiccionTresAniosFamilia",
+        "otro": "cotizo",
+        "usar": []
+      },
+      "contradiccionTresAniosFamilia": {
+        "resultado": "datos_contradictorios",
+        "titulo": "Revise los datos ingresados",
+        "detalle": "Las semanas indicadas para los últimos {#R-025.anios} años anteriores al fallecimiento superan el tiempo calendario posible de ese período (a razón de {#R-049.diasSemana} días calendario por semana, sin duplicar días coincidentes). Revise si escribió las semanas totales por error; use Volver para corregir el dato o pida revisión a Dariela con la historia laboral.",
+        "usar": []
+      },
+      "cotizo": {
+        "condicion": [
+          ">=",
+          "@semanasTresAnios",
+          "#R-025.semanas"
+        ],
+        "cumple": "parentesco",
+        "otro": "faltanFamilia",
+        "usar": [
+          "R-026"
+        ]
+      },
+      "faltanFamilia": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "No se alcanza el umbral general de {#R-025.semanas} semanas recientes. Verifique si ya reunía las semanas de vejez y si tramitó o recibió indemnización o devolución. La familia podría tener otra vía.",
+        "usar": [
+          "R-027"
+        ]
+      },
+      "parentesco": {
+        "campo": "parentesco",
+        "titulo": "¿Qué vínculo desea revisar?",
+        "siguiente": "esHijo",
+        "opciones": [
+          [
+            "hijo",
+            "Hijo"
+          ],
+          [
+            "hija",
+            "Hija"
+          ],
+          [
+            "pareja",
+            "Cónyuge o pareja permanente"
+          ],
+          [
+            "padre",
+            "Padre o madre"
+          ],
+          [
+            "hermano",
+            "Hermano o hermana"
+          ],
+          [
+            null,
+            "Otro vínculo o prefiero omitirlo"
+          ]
+        ],
+        "ayuda": "Evite indicar nombres o datos de identificación."
+      },
+      "esHijo": {
+        "condicion": [
+          "o",
+          [
+            "=",
+            "@parentesco",
+            "hijo"
+          ],
+          [
+            "=",
+            "@parentesco",
+            "hija"
+          ]
+        ],
+        "cumple": "edadHijo",
+        "otro": "esPareja",
+        "usar": []
+      },
+      "esPareja": {
+        "condicion": [
+          "=",
+          "@parentesco",
+          "pareja"
+        ],
+        "cumple": "pareja",
+        "otro": "pariente",
+        "usar": []
+      },
+      "pareja": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Puede existir una vía como cónyuge o pareja. Se deben verificar edad, convivencia, hijos comunes y otras posibles personas beneficiarias.",
+        "usar": [
+          "R-028"
+        ]
+      },
+      "pariente": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Revise la dependencia económica y si hay familiares con derecho preferente. Para hermanos, Dariela también debe verificar las condiciones de invalidez y las excepciones.",
+        "usar": [
+          "R-030"
+        ]
+      },
+      "edadHijo": {
+        "campo": "edadBeneficiario",
+        "titulo": "¿Qué edad tenía el hijo o la hija al fallecimiento?",
+        "siguiente": "menor",
+        "ayuda": "Si prefiere no responder sobre una persona menor de edad, omita la pregunta.",
+        "entero": true,
+        "usar": [
+          "R-029"
+        ]
+      },
+      "menor": {
+        "condicion": [
+          ">",
+          "#R-029.mayoriaEdad",
+          "@edadBeneficiario"
+        ],
+        "cumple": "beneficiario",
+        "otro": "edadEstudiante",
+        "usar": []
+      },
+      "edadEstudiante": {
+        "condicion": [
+          ">=",
+          "#R-029.edadMaximaEstudios",
+          "@edadBeneficiario"
+        ],
+        "cumple": "estudiante",
+        "otro": "otroHijo",
+        "usar": []
+      },
+      "estudiante": {
+        "campo": "estudiante",
+        "titulo": "¿Puede acreditar que estudiaba?",
+        "siguiente": "dependencia",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "dependencia": {
+        "campo": "dependiente",
+        "titulo": "¿Dependía económicamente de la persona fallecida?",
+        "siguiente": "impedimento",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "impedimento": {
+        "campo": "impedidaTrabajarPorEstudios",
+        "titulo": "¿Los estudios le impedían trabajar?",
+        "siguiente": "acredita",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "acredita": {
+        "condicion": [
+          "y",
+          "@estudiante",
+          "@dependiente",
+          "@impedidaTrabajarPorEstudios"
+        ],
+        "cumple": "beneficiario",
+        "otro": "otroHijo",
+        "usar": []
+      },
+      "beneficiario": {
+        "resultado": "revisar_beneficiario",
+        "titulo": "Hay indicios para revisar la pensión de sobrevivientes",
+        "detalle": "Dariela puede revisar el vínculo, los documentos y si existen otros posibles beneficiarios.",
+        "usar": []
+      },
+      "otroHijo": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Los datos no bastan para la vía de estudios. Revise otras condiciones, como invalidez y dependencia económica. Dariela puede revisar el vínculo, los documentos y si existen otros posibles beneficiarios.",
+        "usar": []
+      },
+      "tieneHistoria": {
+        "campo": "tieneHistoria",
+        "titulo": "¿Ya tiene el reporte de su historia laboral?",
+        "siguiente": "conHistoria",
+        "opciones": [
+          [
+            "si",
+            "Sí, lo tengo"
+          ],
+          [
+            "no",
+            "No lo tengo o no sé cuántas semanas tengo"
+          ]
+        ],
+        "ayuda": "Es el reporte de semanas cotizadas que entrega Colpensiones o su fondo de pensiones."
+      },
+      "conHistoria": {
+        "condicion": [
+          "=",
+          "@tieneHistoria",
+          "si"
+        ],
+        "cumple": "vacio",
+        "otro": "sinHistoria",
+        "usar": []
+      },
+      "sinHistoria": {
+        "resultado": "pedir_historia_laboral",
+        "titulo": "Empiece por pedir su historia laboral",
+        "detalle": "Sin el reporte no es posible saber cuántas semanas tiene ni cuáles faltan, y aquí no se estiman. Pida a su administradora el reporte completo de su historia laboral y compárelo, período por período, con los trabajos que tuvo. La administradora debe mantener esa información fiable y contestar de manera completa las solicitudes de corrección. Si al revisarlo encuentra períodos que no aparecen, vuelva a esta opción o consulte con Dariela.",
+        "usar": [
+          "R-048"
+        ]
+      },
+      "vacio": {
+        "campo": "vacio",
+        "titulo": "¿Qué pasa con los períodos que no aparecen?",
+        "siguiente": "tipoVacio",
+        "opciones": [
+          [
+            "mora",
+            "Trabajé como empleado en esos períodos y los aportes no aparecen"
+          ],
+          [
+            "incierto",
+            "Hay períodos en blanco y no tengo claro si estaba afiliado o si hubo contrato"
+          ],
+          [
+            "nosabe",
+            "No lo sé"
+          ]
+        ],
+        "ayuda": "No escriba nombres de empleadores ni números de documento. Aquí no hacen falta."
+      },
+      "tipoVacio": {
+        "condicion": [
+          "=",
+          "@vacio",
+          "mora"
+        ],
+        "cumple": "soportes",
+        "otro": "vacioIncierto",
+        "usar": []
+      },
+      "soportes": {
+        "campo": "soportes",
+        "titulo": "¿Conserva algún documento de esa relación laboral?",
+        "siguiente": "conSoportes",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No, o no estoy seguro"
+          ]
+        ],
+        "ayuda": "Por ejemplo contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período. No escriba nombres de empleadores ni números de documento. Aquí no hacen falta."
+      },
+      "conSoportes": {
+        "condicion": [
+          "=",
+          "@soportes",
+          true
+        ],
+        "cumple": "mora",
+        "otro": "sinSoportes",
+        "usar": []
+      },
+      "mora": {
+        "resultado": "revisar_mora_patronal",
+        "titulo": "Puede pedir que revisen los períodos en mora",
+        "detalle": "Cuando el empleador no pagó los aportes, el cobro le corresponde a la administradora, y usted puede pedirle que informe qué gestiones hizo. Si la relación laboral está acreditada y la administradora no cobró o aceptó el pago tardío, debe contar esos períodos. La sola mora del empleador no permite eliminar semanas. Soportes para revisar: contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período. Con ellos se pide la verificación período por período. El reclamo de corrección de datos debe atenderse en {#R-045.dias} días hábiles, ampliables hasta {#R-045.diasProrroga} más si la entidad informa antes las razones. Este prediagnóstico no suma ni estima semanas. Cuántas se reconozcan depende de la revisión de cada período.",
+        "usar": [
+          "R-045",
+          "R-046",
+          "R-047",
+          "R-048"
+        ]
+      },
+      "sinSoportes": {
+        "resultado": "reunir_soportes",
+        "titulo": "Primero reúna pruebas de la relación laboral",
+        "detalle": "La regla que obliga a contar períodos en mora parte de una relación laboral acreditada durante esos períodos. Antes de reclamar, intente conseguir contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período. Si hay dudas fundadas sobre la relación laboral, se revisan las pruebas de cada período. Aun sin soportes, puede pedir a la administradora que verifique cada período y que le informe qué gestiones de cobro hizo. Este prediagnóstico no suma ni estima semanas. Cuántas se reconozcan depende de la revisión de cada período.",
+        "usar": [
+          "R-046",
+          "R-047",
+          "R-048"
+        ]
+      },
+      "vacioIncierto": {
+        "resultado": "aclarar_vacios",
+        "titulo": "Hay que aclarar cada período antes de reclamarlo",
+        "detalle": "No todo período en blanco se cuenta. Es distinto un período trabajado en el que el empleador no pagó, de uno en el que faltó la afiliación, hubo retiro o no hay ningún soporte. Revise el reporte período por período y anote, para cada vacío, si trabajaba como empleado y qué documento lo prueba (contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período). Puede pedir a la administradora la verificación por período y una respuesta completa. Este prediagnóstico no suma ni estima semanas. Cuántas se reconozcan depende de la revisión de cada período.",
+        "usar": [
+          "R-047",
+          "R-048"
+        ]
+      }
+    },
+    "temasPrivados": [
+      "invalidez",
+      "sobrevivientes"
+    ]
+  }
+}
