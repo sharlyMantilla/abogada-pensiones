@@ -689,6 +689,21 @@
       "id": "R-050",
       "titulo": "Indemnización sustitutiva y devolución de saldos · decisión",
       "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-051",
+      "titulo": "Poder especial · documento privado y asuntos determinados",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-052",
+      "titulo": "Poder especial ante la administración · sin presunción de autenticidad",
+      "motivo": "nueva ficha pendiente de integración"
+    },
+    {
+      "id": "R-053",
+      "titulo": "Poder para actuación judicial · mensaje de datos",
+      "motivo": "nueva ficha pendiente de integración"
     }
   ],
   "flujo": {
