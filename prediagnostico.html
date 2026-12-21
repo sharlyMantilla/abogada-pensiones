@@ -50,7 +50,7 @@
 <p id="estado" role="status"></p>
 <div id="paso" class="panel" hidden>
   <p id="progreso" class="sobretitulo"></p>
-  <h2 id="pregunta" tabindex="-1"></h2>
+  <h2 id="pregunta" tabindex="-1" aria-describedby="ayuda"></h2>
   <p id="ayuda"></p>
   <div id="controles"></div>
   <p id="error" role="alert"></p>
@@ -58,7 +58,7 @@
 <div id="resultado" hidden>
   <div class="panel">
     <p class="sobretitulo">Su orientación</p>
-    <h2 id="orientacion" tabindex="-1"></h2>
+    <h2 id="orientacion" tabindex="-1" aria-describedby="detalle"></h2>
     <p id="detalle"></p>
     <div id="fuentes"></div>
     <p id="cautela" class="nota"></p>
@@ -67,10 +67,11 @@
   <div class="panel">
     <h2>Consultar con Dariela</h2>
     <label for="resumen">Revise el mensaje antes de compartirlo. Puede editarlo.</label>
-    <textarea id="resumen" rows="6" autocomplete="off" spellcheck="false"></textarea>
+    <textarea id="resumen" rows="6" autocomplete="off" spellcheck="false" aria-describedby="error-resumen"></textarea>
     <p class="nota">No incluya datos de salud, documentos ni información de menores. Al abrir WhatsApp compartirá el texto con ese servicio externo. Usted decide si lo envía.</p>
     <p id="pendiente" class="aviso-ejemplo"><span class="ejemplo">EJEMPLO — por confirmar</span> El número de WhatsApp está pendiente. Puede copiar el texto para su consulta.</p>
     <button type="button" class="boton" id="whatsapp" disabled>Abrir WhatsApp con el resumen</button>
+    <p id="error-resumen" role="alert"></p>
   </div>
 </div>
 <div class="acciones" id="acciones" hidden>

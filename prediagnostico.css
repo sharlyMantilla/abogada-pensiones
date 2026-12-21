@@ -1,16 +1,16 @@
 [hidden] { display: none !important; }
-.cabecera-fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.volver { flex-shrink: 0; }
+.cabecera-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.volver { flex-shrink: 0; display: inline-block; padding: .55rem .4rem; }
 .consulta { padding-block: clamp(1.5rem, 5vw, 3.5rem); overflow-wrap: anywhere; }
 .consulta h1 { margin-bottom: 1.4rem; }
 .panel { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: clamp(1rem, 4vw, 2rem); }
 .panel + .panel { margin-top: 1.2rem; }
 .consulta button, .consulta input, .consulta textarea { font: inherit; }
 .consulta button { cursor: pointer; font-weight: 600; }
-.consulta button:disabled { cursor: not-allowed; opacity: .65; }
-.consulta input:focus-visible, .consulta textarea:focus-visible, .consulta button:focus-visible { outline: 3px solid var(--ejemplo-borde); outline-offset: 3px; }
+.consulta button:disabled { cursor: not-allowed; opacity: .72; }
+.consulta input:focus-visible, .consulta textarea:focus-visible, .consulta button:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 .aceptacion { display: flex; gap: .85rem; border-top: 1px solid var(--linea); padding-block: 1rem; cursor: pointer; }
-.aceptacion input { margin: .15rem 0 0; width: 1.35rem; height: 1.35rem; flex-shrink: 0; accent-color: var(--principal); }
+.aceptacion input { margin: .1rem 0 0; width: 1.5rem; height: 1.5rem; flex-shrink: 0; accent-color: var(--principal); }
 #empezar, #whatsapp { width: 100%; margin-top: .75rem; }
 #controles { display: grid; gap: .65rem; margin-top: 1.4rem; }
 #controles .opcion { display: flex; gap: .5rem; justify-content: space-between; align-items: center; text-align: left; border-width: 1px; }
@@ -18,12 +18,12 @@
 .consulta input[type="text"], .consulta textarea { background: var(--fondo); color: var(--tinta); border: 1px solid var(--tinta-suave); padding: .75rem; width: 100%; border-radius: var(--radio); }
 .consulta textarea { margin-top: .8rem; resize: vertical; }
 #progreso, #estado, #ayuda { color: var(--tinta-suave); }
-#estado:empty, #error:empty, #ayuda:empty { display: none; }
-#error, #estado:not(:empty) { margin-top: 1rem; }
-#detalle { font-size: 1.12rem; }
+#estado:empty, #error:empty, #error-resumen:empty, #ayuda:empty { display: none; }
+#error, #error-resumen, #estado:not(:empty) { margin-top: 1rem; }
+#detalle { font-size: 1.2rem; }
 #fuentes { padding-top: 1rem; border-top: 1px solid var(--linea); }
-#fuentes summary { cursor: pointer; font-weight: 600; padding-block: .45rem; }
-#fuentes details p { margin: .25rem 0 1rem; font-size: .96rem; }
+#fuentes summary { cursor: pointer; font-weight: 600; padding-block: .6rem; }
+#fuentes details p { margin: .25rem 0 1rem; font-size: 1rem; }
 .politica h2 { margin-top: 2rem; }
 .politica table { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .politica td, .politica th { text-align: left; border-bottom: 1px solid var(--linea); padding: .55rem .35rem; vertical-align: top; }

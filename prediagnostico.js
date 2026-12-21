@@ -132,6 +132,10 @@ function iniciarPagina() {
   };
   const autorizado = () => el('datos').checked && el('aviso').checked;
   const actualizar = () => { el('empezar').disabled = !autorizado(); };
+  const limpiarAvisoResumen = () => {
+    el('error-resumen').textContent = '';
+    el('resumen').removeAttribute('aria-invalid');
+  };
   let datos;
   let historia = [];
   let intento = 0;
@@ -143,8 +147,9 @@ function iniciarPagina() {
     el('paso').hidden = el('acciones').hidden = el('resultado').hidden = true;
     el('entrada').hidden = false;
     el('resumen').value = '';
+    el('resumen').removeAttribute('aria-invalid');
     el('whatsapp').disabled = true;
-    for (const id of ['estado', 'detalle', 'fuentes', 'cautela', 'orientacion', 'controles', 'pregunta', 'ayuda', 'error']) {
+    for (const id of ['estado', 'detalle', 'fuentes', 'cautela', 'orientacion', 'controles', 'pregunta', 'ayuda', 'error', 'error-resumen']) {
       el(id).replaceChildren();
     }
     actualizar();
@@ -168,6 +173,7 @@ function iniciarPagina() {
       (usadas.some(f => !f.revisadaPorDariela) ? 'Pendiente de revisión por Dariela. ' : '') +
       (usadas.some(f => f.parametros.supletoria) ? 'La reducción de semanas es supletoria. Confirme su vigencia para el año de su caso.' : '');
     el('resumen').value = mensajeConsulta(r, datos.flujo.temasPrivados?.includes(historia[0]?.[1]) === false);
+    limpiarAvisoResumen();
     el('pendiente').hidden = Boolean(enlaceWhatsApp(whatsappConfirmado, el('resumen').value));
     el('whatsapp').disabled = !el('pendiente').hidden;
     el('orientacion').focus();
@@ -252,17 +258,30 @@ function iniciarPagina() {
     }
   });
   el('anterior').addEventListener('click', () => {
-    if (!historia.length) return borrar();
+    if (!historia.length) { borrar(); el('datos').focus(); return; }
     historia.pop();
     el('resumen').value = '';
+    limpiarAvisoResumen();
     el('fuentes').replaceChildren();
     el('detalle').textContent = el('orientacion').textContent = '';
     mostrar();
   });
   el('borrar').addEventListener('click', () => { borrar(); el('datos').focus(); });
+  el('resumen').addEventListener('input', () => {
+    if (el('resumen').value.trim()) limpiarAvisoResumen();
+  });
   el('whatsapp').addEventListener('click', () => {
-    const url = enlaceWhatsApp(whatsappConfirmado, el('resumen').value);
-    if (url && autorizado() && !el('resultado').hidden) window.open(url, '_blank', 'noopener,noreferrer');
+    if (!autorizado() || el('resultado').hidden || el('whatsapp').disabled) return;
+    const texto = el('resumen').value;
+    if (!texto.trim()) {
+      el('error-resumen').textContent = 'Escriba su consulta o pulse «Volver» para recuperar el resumen.';
+      el('resumen').setAttribute('aria-invalid', 'true');
+      el('resumen').focus();
+      return;
+    }
+    limpiarAvisoResumen();
+    const url = enlaceWhatsApp(whatsappConfirmado, texto);
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
   });
   window.addEventListener('pagehide', borrar);
   window.addEventListener('pageshow', borrar);
