@@ -507,5 +507,1092 @@
       "titulo": "Transición del nuevo sistema · umbral futuro",
       "motivo": "futura"
     }
-  ]
+  ],
+  "flujo": {
+    "variables": {
+      "edadRPM": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        "#R-001.edadMujer",
+        "#R-001.edadHombre"
+      ],
+      "edadRAIS": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        "#R-005.edadMujer",
+        "#R-005.edadHombre"
+      ],
+      "minimoRPM": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        [
+          "max",
+          "#R-003.piso",
+          [
+            "-",
+            "#R-003.base",
+            [
+              "*",
+              "#R-003.reduccionAnual",
+              [
+                "-",
+                "$anio",
+                "#R-003.anioBase"
+              ]
+            ]
+          ]
+        ],
+        "#R-002.semanas"
+      ],
+      "minimoRAIS": [
+        "si",
+        [
+          "=",
+          "@sexo",
+          "mujer"
+        ],
+        [
+          "max",
+          "#R-006.piso",
+          [
+            "-",
+            "#R-006.base",
+            [
+              "*",
+              "#R-006.reduccionAnual",
+              [
+                "-",
+                "$anio",
+                "#R-006.anioBase"
+              ]
+            ]
+          ]
+        ],
+        "#R-005.semanas"
+      ],
+      "faltanRPM": [
+        "max",
+        0,
+        [
+          "-",
+          "$minimoRPM",
+          "@semanas"
+        ]
+      ],
+      "faltanRAIS": [
+        "max",
+        0,
+        [
+          "-",
+          "$minimoRAIS",
+          "@semanas"
+        ]
+      ],
+      "metaEspecial": [
+        "/",
+        [
+          "*",
+          "$minimoRPM",
+          "#R-033.porcentajeSemanas"
+        ],
+        100
+      ],
+      "distancia": [
+        "-",
+        "$edadRPM",
+        "@edad"
+      ],
+      "faltanPermanencia": [
+        "-",
+        "#R-032.permanenciaAnios",
+        "@aniosPermanencia"
+      ],
+      "faltanInvalidez": [
+        "-",
+        "#R-021.semanas",
+        "@semanasTresAnios"
+      ]
+    },
+    "nodos": {
+      "inicio": {
+        "campo": "motivo",
+        "titulo": "¿Qué quiere revisar?",
+        "siguiente": "regimen",
+        "opciones": [
+          [
+            "vejez",
+            "Pensión de vejez y semanas"
+          ],
+          [
+            "invalidez",
+            "Pensión de invalidez"
+          ],
+          [
+            "sobrevivientes",
+            "Pensión de sobrevivientes"
+          ],
+          [
+            "traslado",
+            "Traslado de régimen"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "regimen": {
+        "campo": "regimen",
+        "titulo": "¿En qué régimen está la persona afiliada o pensionada?",
+        "siguiente": "ruta",
+        "opciones": [
+          [
+            "RPM",
+            "Colpensiones · prima media"
+          ],
+          [
+            "RAIS",
+            "Fondo privado · ahorro individual"
+          ],
+          [
+            null,
+            "No lo sé o tengo un régimen especial"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "ruta": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "vejez"
+        ],
+        "cumple": "via",
+        "otro": "otra",
+        "usar": []
+      },
+      "otra": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "invalidez"
+        ],
+        "cumple": "origen",
+        "otro": "familia",
+        "usar": []
+      },
+      "familia": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "sobrevivientes"
+        ],
+        "cumple": "fallecido",
+        "otro": "sexoTraslado",
+        "usar": []
+      },
+      "via": {
+        "condicion": [
+          "=",
+          "@regimen",
+          "RAIS"
+        ],
+        "cumple": "capital",
+        "otro": "sexoRPM",
+        "usar": []
+      },
+      "sexoRPM": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "edadRPM",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "edadRPM": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años cumplidos tiene?",
+        "siguiente": "historiaRPM",
+        "ayuda": "Escriba solo los años, sin fecha de nacimiento.",
+        "entero": true
+      },
+      "historiaRPM": {
+        "campo": "semanas",
+        "titulo": "¿Cuántas semanas tiene cotizadas en total?",
+        "siguiente": "umbralEdad",
+        "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
+        "entero": false
+      },
+      "umbralEdad": {
+        "condicion": [
+          ">=",
+          "@edad",
+          "$edadRPM"
+        ],
+        "cumple": "umbralSemanas",
+        "otro": "sinEdad",
+        "usar": [
+          "R-001",
+          [
+            "si",
+            [
+              "=",
+              "@sexo",
+              "mujer"
+            ],
+            "R-003",
+            "R-002"
+          ]
+        ]
+      },
+      "umbralSemanas": {
+        "condicion": [
+          ">=",
+          "@semanas",
+          "$minimoRPM"
+        ],
+        "cumple": "ordinaria",
+        "otro": "continuar",
+        "usar": []
+      },
+      "sinEdad": {
+        "resultado": "falta_edad",
+        "titulo": "Aún falta cumplir la edad",
+        "detalle": "Edad de referencia de {edadRPM} años. Semanas requeridas para el año consultado, {minimoRPM}. Semanas pendientes, {faltanRPM}. Revise su historia laboral y confirme si hay aportes que no aparecen.",
+        "usar": []
+      },
+      "ordinaria": {
+        "resultado": "cumple_umbral_ordinario",
+        "titulo": "Alcanza los umbrales ordinarios",
+        "detalle": "Edad de referencia de {edadRPM} años. Semanas requeridas para el año consultado, {minimoRPM}. Pida a Dariela que contraste su historia laboral con los requisitos antes de presentar una solicitud.",
+        "usar": []
+      },
+      "continuar": {
+        "campo": "puedeSeguirCotizando",
+        "titulo": "¿Puede continuar cotizando?",
+        "siguiente": "puede",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": "",
+        "usar": [
+          "R-018"
+        ]
+      },
+      "puede": {
+        "condicion": [
+          "=",
+          "@puedeSeguirCotizando",
+          false
+        ],
+        "cumple": "declaracion",
+        "otro": "incompletas",
+        "usar": []
+      },
+      "declaracion": {
+        "campo": "declaraImposibilidad",
+        "titulo": "¿Declara que le es imposible seguir cotizando?",
+        "siguiente": "imposibilidad",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": "Esta respuesta solo sirve para orientarle. Aquí no presenta una declaración formal."
+      },
+      "imposibilidad": {
+        "condicion": [
+          "=",
+          "@declaraImposibilidad",
+          true
+        ],
+        "cumple": "indemnizacion",
+        "otro": "incompletas",
+        "usar": []
+      },
+      "incompletas": {
+        "resultado": "faltan_semanas",
+        "titulo": "Faltan semanas por acreditar",
+        "detalle": "Le faltan {faltanRPM} de {minimoRPM} semanas. Revise su historia laboral y confirme si hay aportes que no aparecen. Si no puede seguir cotizando, consulte antes de tomar una decisión.",
+        "usar": []
+      },
+      "indemnizacion": {
+        "resultado": "revisar_indemnizacion",
+        "titulo": "Revise la indemnización sustitutiva",
+        "detalle": "Le faltan {faltanRPM} de {minimoRPM} semanas y señala que no puede seguir cotizando. Antes de solicitar un pago único, revise con Dariela los períodos faltantes y las consecuencias.",
+        "usar": []
+      },
+      "capital": {
+        "campo": "capitalSuficiente",
+        "titulo": "¿Su fondo confirmó que el capital le permite pensionarse por ahorro propio?",
+        "siguiente": "suficiente",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": "Consulte la proyección del fondo. No escriba el saldo de su cuenta.",
+        "admiteNulo": true,
+        "usar": [
+          "R-004"
+        ]
+      },
+      "suficiente": {
+        "condicion": [
+          "=",
+          "@capitalSuficiente",
+          true
+        ],
+        "cumple": "porCapital",
+        "otro": "conoceCapital",
+        "usar": []
+      },
+      "conoceCapital": {
+        "condicion": [
+          "=",
+          "@capitalSuficiente",
+          false
+        ],
+        "cumple": "minima",
+        "otro": "proyeccion",
+        "usar": []
+      },
+      "porCapital": {
+        "resultado": "revisar_pension_por_capital",
+        "titulo": "Revise la pensión por capital",
+        "detalle": "El fondo indica que puede financiar la pensión. Solicite la proyección por escrito y verifique el bono pensional si corresponde.",
+        "usar": []
+      },
+      "proyeccion": {
+        "resultado": "pedir_proyeccion",
+        "titulo": "Pida la proyección al fondo",
+        "detalle": "Hace falta saber qué pensión financia su ahorro, incluido el bono si corresponde. Las semanas por sí solas no permiten concluirlo.",
+        "usar": [
+          "R-004"
+        ]
+      },
+      "minima": {
+        "campo": "financiaMinima",
+        "titulo": "¿El ahorro permite financiar al menos la pensión mínima?",
+        "siguiente": "montoMinimo",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "montoMinimo": {
+        "condicion": [
+          "=",
+          "@financiaMinima",
+          false
+        ],
+        "cumple": "sexoRAIS",
+        "otro": "proyeccion",
+        "usar": []
+      },
+      "sexoRAIS": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "edadRAIS",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "edadRAIS": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años cumplidos tiene?",
+        "siguiente": "historiaRAIS",
+        "ayuda": "Escriba solo los años, sin fecha de nacimiento.",
+        "entero": true
+      },
+      "historiaRAIS": {
+        "campo": "semanas",
+        "titulo": "¿Cuántas semanas tiene cotizadas en total?",
+        "siguiente": "accesoGarantia",
+        "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
+        "entero": false
+      },
+      "accesoGarantia": {
+        "condicion": [
+          ">=",
+          "@edad",
+          "$edadRAIS"
+        ],
+        "cumple": "semanasGarantia",
+        "otro": "faltaEdadRAIS",
+        "usar": [
+          "R-005",
+          [
+            "si",
+            [
+              "=",
+              "@sexo",
+              "mujer"
+            ],
+            "R-006",
+            "R-005"
+          ]
+        ]
+      },
+      "faltaEdadRAIS": {
+        "resultado": "falta_edad",
+        "titulo": "Aún falta cumplir la edad de la garantía",
+        "detalle": "La edad de referencia es {edadRAIS} años. Faltan {faltanRAIS} semanas para el mínimo de {minimoRAIS}. Pida una proyección actualizada.",
+        "usar": []
+      },
+      "semanasGarantia": {
+        "condicion": [
+          ">=",
+          "@semanas",
+          "$minimoRAIS"
+        ],
+        "cumple": "garantia",
+        "otro": "devolucion",
+        "usar": []
+      },
+      "garantia": {
+        "resultado": "revisar_garantia_minima",
+        "titulo": "Puede revisar la garantía de pensión mínima",
+        "detalle": "Con la información indicada alcanza la edad de {edadRAIS} años y el mínimo de {minimoRAIS} semanas. El fondo debe confirmar la insuficiencia del capital.",
+        "usar": []
+      },
+      "devolucion": {
+        "resultado": "devolucion_o_continuar",
+        "titulo": "Compare las dos alternativas",
+        "detalle": "Le faltan {faltanRAIS} de {minimoRAIS} semanas y su capital no financiaría la mínima. Revise con la abogada la devolución de saldos o la opción de seguir cotizando.",
+        "usar": [
+          "R-019"
+        ]
+      },
+      "sexoTraslado": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "edadTraslado",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "edadTraslado": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años cumplidos tiene?",
+        "siguiente": "permanencia",
+        "ayuda": "Escriba solo los años, sin fecha de nacimiento.",
+        "entero": true
+      },
+      "permanencia": {
+        "campo": "aniosPermanencia",
+        "titulo": "¿Cuántos años completos han pasado desde la última elección de régimen?",
+        "siguiente": "bloqueo",
+        "ayuda": "Verifique la fecha en su certificado de afiliación.",
+        "entero": true
+      },
+      "bloqueo": {
+        "condicion": [
+          ">=",
+          "#R-032.aniosBloqueo",
+          "$distancia"
+        ],
+        "cumple": "restringido",
+        "otro": "plazo",
+        "usar": [
+          "R-001",
+          "R-032"
+        ]
+      },
+      "restringido": {
+        "resultado": "restriccion_traslado_ordinario",
+        "titulo": "Hay una restricción por edad",
+        "detalle": "Faltan {#R-032.aniosBloqueo} años o menos para la edad de referencia, o ya la alcanzó. Revise con Dariela si hay una excepción o una solicitud anterior.",
+        "usar": []
+      },
+      "plazo": {
+        "condicion": [
+          ">=",
+          "@aniosPermanencia",
+          "#R-032.permanenciaAnios"
+        ],
+        "cumple": "evaluarTraslado",
+        "otro": "esperarPlazo",
+        "usar": []
+      },
+      "esperarPlazo": {
+        "resultado": "falta_permanencia",
+        "titulo": "Falta tiempo de permanencia",
+        "detalle": "Con los años completos informados aún no alcanza {#R-032.permanenciaAnios} años en el régimen. Confirme la fecha exacta y la cercanía a la edad de pensión.",
+        "usar": []
+      },
+      "evaluarTraslado": {
+        "resultado": "revisar_traslado_ordinario",
+        "titulo": "Puede estudiar el traslado ordinario",
+        "detalle": "Supera los filtros iniciales de edad y permanencia. Antes de decidir, compare las proyecciones de ambos regímenes con la abogada.",
+        "usar": []
+      },
+      "origen": {
+        "campo": "origen",
+        "titulo": "¿Qué origen indica el dictamen?",
+        "siguiente": "esComun",
+        "opciones": [
+          [
+            "enfermedad común",
+            "Enfermedad de origen común"
+          ],
+          [
+            "accidente común",
+            "Accidente de origen común"
+          ],
+          [
+            "laboral",
+            "Origen laboral"
+          ],
+          [
+            null,
+            "No tengo dictamen o prefiero omitirlo"
+          ]
+        ],
+        "ayuda": "Responder sobre salud es voluntario. No indique diagnósticos ni nombres."
+      },
+      "esComun": {
+        "condicion": [
+          "=",
+          "@origen",
+          "laboral"
+        ],
+        "cumple": "laboral",
+        "otro": "porcentaje",
+        "usar": [
+          "R-020",
+          [
+            "si",
+            [
+              "=",
+              "@regimen",
+              "RAIS"
+            ],
+            "R-024",
+            null
+          ]
+        ]
+      },
+      "laboral": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Estas reglas corresponden al origen común. Pida orientación específica con su dictamen de origen laboral.",
+        "usar": []
+      },
+      "porcentaje": {
+        "campo": "pcl",
+        "titulo": "¿Qué porcentaje de pérdida de capacidad laboral señala el dictamen?",
+        "siguiente": "umbralPCL",
+        "ayuda": "Es opcional. Indique el porcentaje sin el signo %.",
+        "entero": false,
+        "maximo": 100
+      },
+      "umbralPCL": {
+        "condicion": [
+          ">=",
+          "@pcl",
+          "#R-020.porcentajePCL"
+        ],
+        "cumple": "periodo",
+        "otro": "pclBaja",
+        "usar": []
+      },
+      "pclBaja": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "El porcentaje indicado está por debajo del {#R-020.porcentajePCL} %. Revise con la abogada el dictamen y las opciones para su caso.",
+        "usar": []
+      },
+      "periodo": {
+        "campo": "semanasTresAnios",
+        "titulo": "¿Cuántas semanas cotizó en los {#R-021.anios} años anteriores?",
+        "siguiente": "invalidez",
+        "ayuda": "Para enfermedad cuente desde la fecha de estructuración hacia atrás. Para accidente, desde el día del hecho hacia atrás.",
+        "entero": false
+      },
+      "invalidez": {
+        "condicion": [
+          ">=",
+          "@semanasTresAnios",
+          "#R-021.semanas"
+        ],
+        "cumple": "invalidezGeneral",
+        "otro": "edadJoven",
+        "usar": [
+          "R-021"
+        ]
+      },
+      "invalidezGeneral": {
+        "resultado": "cumple_umbral_invalidez",
+        "titulo": "Alcanza los umbrales generales de invalidez",
+        "detalle": "Los datos alcanzan el {#R-020.porcentajePCL} % de pérdida de capacidad y las {#R-021.semanas} semanas requeridas. Conviene verificar el dictamen, el origen y las fechas de los aportes.",
+        "usar": [
+          "R-022"
+        ]
+      },
+      "edadJoven": {
+        "campo": "edad",
+        "titulo": "¿Cuántos años tenía al producirse la invalidez?",
+        "siguiente": "esJoven",
+        "ayuda": "Si las fechas del dictamen generan duda, solicite revisión.",
+        "entero": true
+      },
+      "esJoven": {
+        "condicion": [
+          ">=",
+          "#R-023.edadMaxima",
+          "@edad"
+        ],
+        "cumple": "periodoJoven",
+        "otro": "sexoEspecial",
+        "usar": []
+      },
+      "periodoJoven": {
+        "campo": "semanasUltimoAnio",
+        "titulo": "¿Cuántas semanas cotizó en el último año?",
+        "siguiente": "semanasJoven",
+        "ayuda": "Cuente el año inmediatamente anterior al hecho o a la declaración de invalidez. Si hay duda sobre el período, solicite revisión.",
+        "entero": false,
+        "usar": [
+          "R-023"
+        ]
+      },
+      "semanasJoven": {
+        "condicion": [
+          ">=",
+          "@semanasUltimoAnio",
+          "#R-023.semanas"
+        ],
+        "cumple": "joven",
+        "otro": "sexoEspecial",
+        "usar": []
+      },
+      "joven": {
+        "resultado": "revisar_regla_joven",
+        "titulo": "Revise la regla más favorable para jóvenes",
+        "detalle": "Aunque faltan {faltanInvalidez} semanas para la regla general, podría aplicar la de {#R-023.semanas} semanas del último año. Verifique la edad y la fecha de referencia con Dariela.",
+        "usar": []
+      },
+      "sexoEspecial": {
+        "campo": "sexo",
+        "titulo": "¿Qué requisito de edad y semanas desea consultar?",
+        "siguiente": "historiaEspecial",
+        "opciones": [
+          [
+            "mujer",
+            "Mujer"
+          ],
+          [
+            "hombre",
+            "Hombre"
+          ],
+          [
+            null,
+            "Necesito orientación individual"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "historiaEspecial": {
+        "campo": "semanas",
+        "titulo": "¿Cuántas semanas tiene cotizadas en total?",
+        "siguiente": "especial",
+        "ayuda": "Use las semanas registradas en su historia laboral. Puede incluir decimales.",
+        "entero": false
+      },
+      "especial": {
+        "condicion": [
+          "y",
+          [
+            ">=",
+            "@semanasTresAnios",
+            "#R-033.semanas"
+          ],
+          [
+            ">=",
+            "@semanas",
+            "$metaEspecial"
+          ]
+        ],
+        "cumple": "tresCuartos",
+        "otro": "faltanInvalidez",
+        "usar": [
+          [
+            "si",
+            [
+              "=",
+              "@sexo",
+              "mujer"
+            ],
+            "R-003",
+            "R-002"
+          ],
+          "R-033"
+        ]
+      },
+      "tresCuartos": {
+        "resultado": "revisar_regla_75",
+        "titulo": "Revise la alternativa por semanas acumuladas",
+        "detalle": "Alcanzaría {metaEspecial} semanas acumuladas y {#R-033.semanas} recientes. Confirme con Dariela qué mínimo de vejez corresponde a la fecha del caso.",
+        "usar": []
+      },
+      "faltanInvalidez": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Faltan {faltanInvalidez} semanas para el criterio general. Verifique las fechas, los aportes y la posibilidad de una regla especial.",
+        "usar": []
+      },
+      "fallecido": {
+        "campo": "fallecido",
+        "titulo": "¿La persona fallecida ya recibía una pensión?",
+        "siguiente": "pensionado",
+        "opciones": [
+          [
+            "pensionado por vejez",
+            "Sí, de vejez"
+          ],
+          [
+            "pensionado por invalidez común",
+            "Sí, de invalidez de origen común"
+          ],
+          [
+            "afiliado",
+            "No, estaba afiliada"
+          ],
+          [
+            null,
+            "Otra situación o no lo sé"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "pensionado": {
+        "condicion": [
+          "=",
+          "@fallecido",
+          "afiliado"
+        ],
+        "cumple": "historiaFamilia",
+        "otro": "parentesco",
+        "usar": [
+          "R-025",
+          [
+            "si",
+            [
+              "=",
+              "@regimen",
+              "RAIS"
+            ],
+            "R-031",
+            null
+          ]
+        ]
+      },
+      "historiaFamilia": {
+        "campo": "semanasTresAnios",
+        "titulo": "¿Cuántas semanas cotizó en los {#R-025.anios} años anteriores al fallecimiento?",
+        "siguiente": "cotizo",
+        "ayuda": "",
+        "entero": false
+      },
+      "cotizo": {
+        "condicion": [
+          ">=",
+          "@semanasTresAnios",
+          "#R-025.semanas"
+        ],
+        "cumple": "parentesco",
+        "otro": "faltanFamilia",
+        "usar": [
+          "R-026"
+        ]
+      },
+      "faltanFamilia": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "No se alcanza el umbral general de {#R-025.semanas} semanas recientes. Verifique si ya reunía las semanas de vejez y si tramitó o recibió indemnización o devolución. La familia podría tener otra vía.",
+        "usar": [
+          "R-027"
+        ]
+      },
+      "parentesco": {
+        "campo": "parentesco",
+        "titulo": "¿Qué vínculo desea revisar?",
+        "siguiente": "esHijo",
+        "opciones": [
+          [
+            "hijo",
+            "Hijo"
+          ],
+          [
+            "hija",
+            "Hija"
+          ],
+          [
+            "pareja",
+            "Cónyuge o pareja permanente"
+          ],
+          [
+            "padre",
+            "Padre o madre"
+          ],
+          [
+            "hermano",
+            "Hermano o hermana"
+          ],
+          [
+            null,
+            "Otro vínculo o prefiero omitirlo"
+          ]
+        ],
+        "ayuda": "Evite indicar nombres o datos de identificación."
+      },
+      "esHijo": {
+        "condicion": [
+          "o",
+          [
+            "=",
+            "@parentesco",
+            "hijo"
+          ],
+          [
+            "=",
+            "@parentesco",
+            "hija"
+          ]
+        ],
+        "cumple": "edadHijo",
+        "otro": "esPareja",
+        "usar": []
+      },
+      "esPareja": {
+        "condicion": [
+          "=",
+          "@parentesco",
+          "pareja"
+        ],
+        "cumple": "pareja",
+        "otro": "pariente",
+        "usar": []
+      },
+      "pareja": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Puede existir una vía como cónyuge o pareja. Se deben verificar edad, convivencia, hijos comunes y otras posibles personas beneficiarias.",
+        "usar": [
+          "R-028"
+        ]
+      },
+      "pariente": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Revise la dependencia económica y si hay familiares con derecho preferente. Para hermanos, Dariela también debe verificar las condiciones de invalidez y las excepciones.",
+        "usar": [
+          "R-030"
+        ]
+      },
+      "edadHijo": {
+        "campo": "edadBeneficiario",
+        "titulo": "¿Qué edad tenía el hijo o la hija al fallecimiento?",
+        "siguiente": "menor",
+        "ayuda": "Si prefiere no responder sobre una persona menor de edad, omita la pregunta.",
+        "entero": true,
+        "usar": [
+          "R-029"
+        ]
+      },
+      "menor": {
+        "condicion": [
+          ">",
+          "#R-029.mayoriaEdad",
+          "@edadBeneficiario"
+        ],
+        "cumple": "beneficiario",
+        "otro": "edadEstudiante",
+        "usar": []
+      },
+      "edadEstudiante": {
+        "condicion": [
+          ">=",
+          "#R-029.edadMaximaEstudios",
+          "@edadBeneficiario"
+        ],
+        "cumple": "estudiante",
+        "otro": "otroHijo",
+        "usar": []
+      },
+      "estudiante": {
+        "campo": "estudiante",
+        "titulo": "¿Puede acreditar que estudiaba?",
+        "siguiente": "dependencia",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "dependencia": {
+        "campo": "dependiente",
+        "titulo": "¿Dependía económicamente de la persona fallecida?",
+        "siguiente": "impedimento",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "impedimento": {
+        "campo": "impedidaTrabajarPorEstudios",
+        "titulo": "¿Los estudios le impedían trabajar?",
+        "siguiente": "acredita",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No"
+          ],
+          [
+            null,
+            "No lo sé o prefiero no responder"
+          ]
+        ],
+        "ayuda": ""
+      },
+      "acredita": {
+        "condicion": [
+          "y",
+          "@estudiante",
+          "@dependiente",
+          "@impedidaTrabajarPorEstudios"
+        ],
+        "cumple": "beneficiario",
+        "otro": "otroHijo",
+        "usar": []
+      },
+      "beneficiario": {
+        "resultado": "revisar_beneficiario",
+        "titulo": "Hay indicios para revisar la pensión de sobrevivientes",
+        "detalle": "Dariela puede revisar el vínculo, los documentos y si existen otros posibles beneficiarios.",
+        "usar": []
+      },
+      "otroHijo": {
+        "resultado": "revision_individual",
+        "titulo": "Conviene revisar el caso",
+        "detalle": "Los datos no bastan para la vía de estudios. Revise otras condiciones, como invalidez y dependencia económica. Dariela puede revisar el vínculo, los documentos y si existen otros posibles beneficiarios.",
+        "usar": []
+      }
+    },
+    "temasPrivados": [
+      "invalidez",
+      "sobrevivientes"
+    ]
+  }
 }

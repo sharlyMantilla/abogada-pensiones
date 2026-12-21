@@ -1,0 +1,271 @@
+// Intérprete de la tabla de decisiones local. No ejecuta código de las fichas.
+export const fechaColombia = () => new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(new Date());
+
+export function evaluar(datos, respuestas, fecha = fechaColombia()) {
+  const fichas = new Set();
+  const consulta = (detalle, resultado = 'revision_individual') => ({
+    resultado, titulo: 'Solicite una revisión individual', detalle, fichas: [...fichas].sort(),
+  });
+  if (!datos?.flujo || !Array.isArray(datos.reglas) || !datos.revisarSistemaAntesDe ||
+      fecha >= datos.revisarSistemaAntesDe || fecha < datos.fechaCorte) {
+    return consulta('La fecha está fuera del período cubierto. Confirme con la abogada qué normas están vigentes.', 'revisar_vigencia');
+  }
+  const { nodos, variables } = datos.flujo;
+  const activas = new Map(datos.reglas.filter(r => r.aplicable &&
+    r.vigenteDesde.slice(0, 10) <= fecha &&
+    (r.vigenteHasta.startsWith('sin fecha de fin') || r.vigenteHasta.slice(0, 10) >= fecha)
+  ).map(r => [r.id, r]));
+
+  function usar(id) {
+    const ficha = activas.get(id);
+    if (!ficha) throw new Error('Falta una ficha vigente');
+    fichas.add(id);
+    return ficha;
+  }
+
+  function leer(expr) {
+    if (Array.isArray(expr)) {
+      const [op, a, b, c] = expr;
+      if (op === 'si') return leer(a) ? leer(b) : leer(c);
+      if (op === 'y') return expr.slice(1).every(leer);
+      if (op === 'o') return expr.slice(1).some(leer);
+      const x = leer(a), y = leer(b);
+      switch (op) {
+        case '=': return x === y;
+        case '>=': return x >= y;
+        case '>': return x > y;
+        case 'max': return Math.max(x, y);
+        case '-': return x - y;
+        case '*': return x * y;
+        case '/': return x / y;
+        default: throw new Error('Operación desconocida');
+      }
+    }
+    if (typeof expr !== 'string') return expr;
+    if (expr === '$anio') return Number(fecha.slice(0, 4));
+    if (expr.startsWith('@')) return respuestas[expr.slice(1)];
+    if (expr.startsWith('$')) {
+      const clave = expr.slice(1);
+      if (!Object.hasOwn(variables, clave)) throw new Error('Variable desconocida');
+      return leer(variables[clave]);
+    }
+    if (expr.startsWith('#')) {
+      const [id, clave] = expr.slice(1).split('.');
+      const p = usar(id).parametros[clave];
+      if (!Number.isFinite(p)) throw new Error('Falta un parámetro');
+      return p;
+    }
+    return expr;
+  }
+
+  function completar(texto = '') {
+    return texto.replace(/\{([^}]+)\}/g, (_, clave) => {
+      const numero = leer(clave.startsWith('#') ? clave : '$' + clave);
+      if (!Number.isFinite(numero)) throw new Error('Cifra inválida');
+      return numero.toLocaleString('es-CO', { maximumFractionDigits: 4 });
+    });
+  }
+
+  try {
+    let nombre = 'inicio';
+    const vistos = new Set();
+    while (!vistos.has(nombre)) {
+      vistos.add(nombre);
+      const nodo = nodos[nombre];
+      for (const ref of nodo.usar ?? []) {
+        const id = leer(ref);
+        if (id) usar(id);
+      }
+      if (nodo.resultado) return {
+        resultado: nodo.resultado, titulo: completar(nodo.titulo), detalle: completar(nodo.detalle),
+        fichas: [...fichas].sort(),
+      };
+      if (nodo.campo) {
+        const dato = respuestas[nodo.campo];
+        const pregunta = { ...nodo, titulo: completar(nodo.titulo), ayuda: completar(nodo.ayuda) };
+        if (!Object.hasOwn(respuestas, nodo.campo)) return { pregunta };
+        if (dato === null && !nodo.admiteNulo) {
+          return consulta('Puede consultar sin dar más información aquí. Para precisar la orientación conviene aclarar esta pregunta con Dariela. «' + pregunta.titulo + '»');
+        }
+        if (nodo.opciones ? !nodo.opciones.some(([v]) => v === dato) :
+          (!Number.isFinite(dato) || dato < 0 || dato > (nodo.maximo ?? Number.MAX_SAFE_INTEGER) ||
+          (nodo.entero && !Number.isInteger(dato)))) {
+          return { pregunta, error: 'Revise el valor indicado.' };
+        }
+        nombre = nodo.siguiente;
+      } else {
+        nombre = leer(nodo.condicion) ? nodo.cumple : nodo.otro;
+      }
+    }
+    throw new Error('Ruta circular');
+  } catch {
+    return consulta('Falta verificar una regla para este cálculo. Consúltelo con la abogada antes de decidir.', 'reglas_incompletas');
+  }
+}
+
+// Número internacional sin +. Nunca usar el número de pagos como contacto.
+const whatsappConfirmado = ''; // EJEMPLO — por confirmar
+
+export function enlaceWhatsApp(numero, mensaje) {
+  if (!/^[1-9]\d{7,14}$/.test(numero) || !mensaje.trim()) return null;
+  return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(mensaje);
+}
+
+export function mensajeConsulta(resultado, incluirDetalle = false) {
+  // El borrador evita porcentajes, edades, documentos y respuestas de salud.
+  return 'Hola, Dariela. Hice el prediagnóstico de pensión y quisiera consultar mi caso. ' +
+    (incluirDetalle ? 'La orientación fue «' + resultado.titulo + '». ' + resultado.detalle + ' ' : '') +
+    (incluirDetalle && resultado.fichas.length ? 'Fichas de orientación: ' + resultado.fichas.join(', ') + '. ' : '') +
+    '¿Qué documentos debo preparar y cuál es el valor de la consulta?';
+}
+
+function iniciarPagina() {
+  const el = id => document.getElementById(id);
+  const crear = (tipo, texto) => {
+    const nodo = document.createElement(tipo);
+    nodo.textContent = texto;
+    return nodo;
+  };
+  const autorizado = () => el('datos').checked && el('aviso').checked;
+  const actualizar = () => { el('empezar').disabled = !autorizado(); };
+  let datos;
+  let historia = [];
+  let intento = 0;
+
+  function borrar() {
+    intento++;
+    historia = [];
+    el('datos').checked = el('aviso').checked = false;
+    el('paso').hidden = el('acciones').hidden = el('resultado').hidden = true;
+    el('entrada').hidden = false;
+    el('resumen').value = '';
+    el('whatsapp').disabled = true;
+    for (const id of ['estado', 'detalle', 'fuentes', 'cautela', 'orientacion', 'controles', 'pregunta', 'ayuda', 'error']) {
+      el(id).replaceChildren();
+    }
+    actualizar();
+  }
+
+  function pintarResultado(r) {
+    el('orientacion').textContent = r.titulo;
+    el('detalle').textContent = r.detalle;
+    const usadas = datos.reglas.filter(f => r.fichas.includes(f.id));
+    const lista = el('fuentes');
+    lista.replaceChildren(crear('strong', usadas.length ? 'Reglas utilizadas' : 'Sin cálculo individual'));
+    for (const f of usadas) {
+      const desplegable = document.createElement('details');
+      desplegable.append(crear('summary', f.id + ' · ' + f.titulo),
+        crear('p', f.queDice), crear('p', f.norma + ' ' + f.sentencia),
+        crear('p', 'Fuente consultada el ' + f.consultadaEl + ' · ' + f.fuente));
+      lista.append(desplegable);
+    }
+    const fecha = usadas.map(f => f.consultadaEl).sort().at(-1) || datos.ultimaConsulta;
+    el('cautela').textContent = 'Revisión documental más reciente: ' + (fecha || 'pendiente') + '. ' +
+      (usadas.some(f => !f.revisadaPorDariela) ? 'Pendiente de revisión por Dariela. ' : '') +
+      (usadas.some(f => f.parametros.supletoria) ? 'La reducción de semanas es supletoria. Confirme su vigencia para el año de su caso.' : '');
+    el('resumen').value = mensajeConsulta(r, datos.flujo.temasPrivados?.includes(historia[0]?.[1]) === false);
+    el('pendiente').hidden = Boolean(enlaceWhatsApp(whatsappConfirmado, el('resumen').value));
+    el('whatsapp').disabled = !el('pendiente').hidden;
+    el('orientacion').focus();
+  }
+
+  function mostrar() {
+    if (!autorizado()) return borrar();
+    const r = evaluar(datos, Object.fromEntries(historia));
+    el('entrada').hidden = true;
+    el('acciones').hidden = false;
+    el('paso').hidden = !r.pregunta;
+    el('resultado').hidden = Boolean(r.pregunta);
+    el('controles').replaceChildren();
+    el('error').textContent = '';
+    if (!r.pregunta) return pintarResultado(r);
+    const q = r.pregunta;
+    el('progreso').textContent = 'Pregunta ' + (historia.length + 1);
+    el('pregunta').textContent = q.titulo;
+    el('ayuda').textContent = q.ayuda;
+    const responder = valor => {
+      historia.push([q.campo, valor]);
+      mostrar();
+    };
+    const boton = (texto, clase, accion) => {
+      const b = crear('button', texto);
+      b.className = 'boton ' + clase;
+      b.type = 'button';
+      b.addEventListener('click', accion);
+      el('controles').append(b);
+    };
+    if (q.opciones) {
+      for (const [valor, texto] of q.opciones) boton(texto, 'boton-claro opcion', () => responder(valor));
+    } else {
+      const campo = document.createElement('input');
+      campo.type = 'text';
+      campo.inputMode = q.entero ? 'numeric' : 'decimal';
+      campo.autocomplete = 'off';
+      campo.spellcheck = false;
+      campo.maxLength = 12;
+      campo.setAttribute('aria-labelledby', 'pregunta');
+      campo.setAttribute('aria-describedby', 'ayuda error');
+      el('controles').append(campo);
+      const avanzar = () => {
+        const raw = campo.value.trim();
+        const n = Number(raw.replace(',', '.'));
+        if (!/^\d+(?:[.,]\d{1,4})?$/.test(raw) || n > (q.maximo ?? Number.MAX_SAFE_INTEGER) ||
+            (q.entero && !Number.isInteger(n))) {
+          el('error').textContent = q.entero ? 'Escriba los años completos, sin decimales.' :
+            q.maximo ? 'Indique un valor entre 0 y ' + q.maximo + '.' : 'Escriba un número sin separador de miles, por ejemplo 1200 o 1200,5.';
+          campo.setAttribute('aria-invalid', 'true');
+          campo.focus();
+          return;
+        }
+        responder(n);
+      };
+      campo.addEventListener('keydown', e => { if (e.key === 'Enter') avanzar(); });
+      boton('Continuar', '', avanzar);
+      boton('No lo sé o prefiero omitirlo', 'boton-claro', () => responder(null));
+    }
+    el('pregunta').focus();
+  }
+
+  for (const id of ['datos', 'aviso']) el(id).addEventListener('change', actualizar);
+  el('empezar').addEventListener('click', async () => {
+    if (!autorizado()) return;
+    const actual = ++intento;
+    el('empezar').disabled = true;
+    el('estado').textContent = 'Cargando las reglas de pensiones…';
+    try {
+      const respuesta = await fetch('./reglas.json', { cache: 'no-store', credentials: 'omit', redirect: 'error' });
+      if (!respuesta.ok) throw new Error();
+      const json = await respuesta.json();
+      if (actual !== intento) return;
+      if (!json.flujo?.nodos || !json.reglas?.length) throw new Error();
+      datos = json;
+      el('estado').textContent = '';
+      mostrar();
+    } catch {
+      if (actual !== intento) return;
+      el('estado').textContent = 'No fue posible cargar las reglas. Recargue la página desde el sitio e intente de nuevo.';
+      actualizar();
+    }
+  });
+  el('anterior').addEventListener('click', () => {
+    if (!historia.length) return borrar();
+    historia.pop();
+    el('resumen').value = '';
+    el('fuentes').replaceChildren();
+    el('detalle').textContent = el('orientacion').textContent = '';
+    mostrar();
+  });
+  el('borrar').addEventListener('click', () => { borrar(); el('datos').focus(); });
+  el('whatsapp').addEventListener('click', () => {
+    const url = enlaceWhatsApp(whatsappConfirmado, el('resumen').value);
+    if (url && autorizado() && !el('resultado').hidden) window.open(url, '_blank', 'noopener,noreferrer');
+  });
+  window.addEventListener('pagehide', borrar);
+  window.addEventListener('pageshow', borrar);
+  borrar();
+}
+
+if (typeof document !== 'undefined') iniciarPagina();
+

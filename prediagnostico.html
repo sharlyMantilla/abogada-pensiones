@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Prediagnóstico de pensión gratuito · Dariela Palencia</title>
+<meta name="description" content="Revise su situación pensional en Colombia con preguntas breves. Reciba orientación sobre requisitos y próximos pasos desde su navegador.">
+<!-- EJEMPLO — por confirmar. Sustituir el origen por el de Netlify en HTML, sitemap.xml y robots.txt. -->
+<link rel="canonical" href="https://ejemplo-por-confirmar.invalid/prediagnostico.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Dariela Palencia">
+<meta property="og:title" content="Prediagnóstico de pensión gratuito · Dariela Palencia">
+<meta property="og:description" content="Revise su situación pensional en Colombia con preguntas breves. Reciba orientación sobre requisitos y próximos pasos desde su navegador.">
+<meta property="og:url" content="https://ejemplo-por-confirmar.invalid/prediagnostico.html">
+<meta property="og:image" content="https://ejemplo-por-confirmar.invalid/dariela-palencia.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dariela Palencia, abogada con T.P. 415547. Pensiones en Colombia.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="prediagnostico.css">
+<script type="module" src="prediagnostico.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera">
+  <div class="ancho cabecera-fila">
+    <a class="marca" href="index.html"><span class="marca-nombre">Dariela Palencia</span><span class="marca-detalle">Abogada · T.P. 415547</span></a>
+    <a class="volver" href="index.html">← Inicio</a>
+  </div>
+</header>
+<main class="ancho consulta" id="contenido">
+<p class="sobretitulo">Orientación gratuita · Colombia</p>
+<h1>Prediagnóstico de pensión</h1>
+<noscript>Para calcular su orientación en este dispositivo, active JavaScript y recargue la página.</noscript>
+<div id="entrada" class="panel">
+  <h2>Antes de empezar</h2>
+  <p>Esta guía usa las reglas generales actuales de Colombia. Si su caso corresponde a años anteriores, un régimen especial o una transición, pida una revisión individual.</p>
+  <p>Este prediagnóstico funciona solo en su navegador: lo que usted responda <strong>no se envía ni se guarda</strong> en ningún servidor, y la abogada no lo ve. Se borra al cerrar la página.</p>
+  <p>Al final podrá, si quiere, enviarle el resumen a la abogada Dariela Palencia por WhatsApp. Si lo hace, ella usará esos datos únicamente para responderle y orientarlo sobre su caso, según la <a href="politica-datos.html" target="_blank" rel="noopener">política de tratamiento de datos</a>. Usted puede conocer, actualizar, rectificar y pedir que se supriman sus datos, y revocar esta autorización, escribiendo a <span class="ejemplo">EJEMPLO — por confirmar</span> (correo).</p>
+  <p>El resultado es <strong>orientación general</strong>: no es un concepto jurídico ni un cálculo definitivo de su pensión. <a href="politica-datos.html#aviso" target="_blank" rel="noopener">Leer aviso completo</a>.</p>
+  <label class="aceptacion"><input type="checkbox" id="datos" autocomplete="off"><span>Leí lo anterior y la política de tratamiento de datos, y autorizo el tratamiento de los datos que yo decida enviar.</span></label>
+  <label class="aceptacion"><input type="checkbox" id="aviso" autocomplete="off"><span>Entiendo y acepto el alcance de esta orientación general.</span></label>
+  <button id="empezar" type="button" class="boton" disabled>Empezar</button>
+</div>
+<p id="estado" role="status"></p>
+<div id="paso" class="panel" hidden>
+  <p id="progreso" class="sobretitulo"></p>
+  <h2 id="pregunta" tabindex="-1"></h2>
+  <p id="ayuda"></p>
+  <div id="controles"></div>
+  <p id="error" role="alert"></p>
+</div>
+<div id="resultado" hidden>
+  <div class="panel">
+    <p class="sobretitulo">Su orientación</p>
+    <h2 id="orientacion" tabindex="-1"></h2>
+    <p id="detalle"></p>
+    <div id="fuentes"></div>
+    <p id="cautela" class="nota"></p>
+    <p class="nota"><strong>Esto es orientación general, no un concepto jurídico.</strong> El resultado se basa solo en lo que usted respondió y en las reglas indicadas. No es un cálculo definitivo de su pensión ni reemplaza el estudio de su historia laboral. Antes de tomar una decisión, consulte con la abogada.</p>
+  </div>
+  <div class="panel">
+    <h2>Consultar con Dariela</h2>
+    <label for="resumen">Revise el mensaje antes de compartirlo. Puede editarlo.</label>
+    <textarea id="resumen" rows="6" autocomplete="off" spellcheck="false"></textarea>
+    <p class="nota">No incluya datos de salud, documentos ni información de menores. Al abrir WhatsApp compartirá el texto con ese servicio externo. Usted decide si lo envía.</p>
+    <p id="pendiente" class="aviso-ejemplo"><span class="ejemplo">EJEMPLO — por confirmar</span> El número de WhatsApp está pendiente. Puede copiar el texto para su consulta.</p>
+    <button type="button" class="boton" id="whatsapp" disabled>Abrir WhatsApp con el resumen</button>
+  </div>
+</div>
+<div class="acciones" id="acciones" hidden>
+  <button class="boton boton-claro" type="button" id="anterior">← Volver</button>
+  <button class="boton boton-claro" type="button" id="borrar">Borrar y empezar de nuevo</button>
+</div>
+</main>
+<footer class="pie"><div class="ancho">
+  <p>Dariela Palencia · Abogada · Colombia</p>
+  <a href="politica-datos.html">Política de tratamiento de datos</a> · <a href="politica-datos.html#aviso">Aviso legal</a>
+</div></footer>
+</body>
+</html>
