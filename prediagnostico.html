@@ -7,15 +7,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <title>Prediagnóstico de pensión gratuito · Dariela Palencia</title>
 <meta name="description" content="Revise su situación pensional en Colombia con preguntas breves. Reciba orientación sobre requisitos y próximos pasos desde su navegador.">
-<!-- EJEMPLO — por confirmar. Sustituir el origen por el de Netlify en HTML, sitemap.xml y robots.txt. -->
-<link rel="canonical" href="https://ejemplo-por-confirmar.invalid/prediagnostico.html">
+<link rel="canonical" href="https://darielapalencia.netlify.app/prediagnostico.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Dariela Palencia">
 <meta property="og:title" content="Prediagnóstico de pensión gratuito · Dariela Palencia">
 <meta property="og:description" content="Revise su situación pensional en Colombia con preguntas breves. Reciba orientación sobre requisitos y próximos pasos desde su navegador.">
-<meta property="og:url" content="https://ejemplo-por-confirmar.invalid/prediagnostico.html">
-<meta property="og:image" content="https://ejemplo-por-confirmar.invalid/dariela-palencia.png">
+<meta property="og:url" content="https://darielapalencia.netlify.app/prediagnostico.html">
+<meta property="og:image" content="https://darielapalencia.netlify.app/dariela-palencia.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,7 +40,7 @@
   <h2>Antes de empezar</h2>
   <p>Esta guía usa las reglas generales actuales de Colombia. Si su caso corresponde a años anteriores, un régimen especial o una transición, pida una revisión individual.</p>
   <p>Este prediagnóstico funciona solo en su navegador: lo que usted responda <strong>no se envía ni se guarda</strong> en ningún servidor, y la abogada no lo ve. Se borra al cerrar la página.</p>
-  <p>Al final podrá, si quiere, enviarle el resumen a la abogada Dariela Palencia por WhatsApp. Si lo hace, ella usará esos datos únicamente para responderle y orientarlo sobre su caso, según la <a href="politica-datos.html" target="_blank" rel="noopener">política de tratamiento de datos</a>. Usted puede conocer, actualizar, rectificar y pedir que se supriman sus datos, y revocar esta autorización, escribiendo a <span class="ejemplo">EJEMPLO — por confirmar</span> (correo).</p>
+  <p>Al final podrá, si quiere, enviarle el resumen a la abogada Dariela Palencia por WhatsApp. Si lo hace, ella usará esos datos únicamente para responderle y orientarlo sobre su caso, según la <a href="politica-datos.html" target="_blank" rel="noopener">política de tratamiento de datos</a>. Usted puede conocer, actualizar, rectificar y pedir que se supriman sus datos, y revocar esta autorización, escribiendo a <!--dato:correo-->darielaabogada@gmail.com<!--fin:correo-->.</p>
   <p>El resultado es <strong>orientación general</strong>: no es un concepto jurídico ni un cálculo definitivo de su pensión. <a href="politica-datos.html#aviso" target="_blank" rel="noopener">Leer aviso completo</a>.</p>
   <label class="aceptacion"><input type="checkbox" id="datos" autocomplete="off"><span>Leí lo anterior y la política de tratamiento de datos, y autorizo el tratamiento de los datos que yo decida enviar.</span></label>
   <label class="aceptacion"><input type="checkbox" id="aviso" autocomplete="off"><span>Entiendo y acepto el alcance de esta orientación general.</span></label>
@@ -54,6 +53,11 @@
   <p id="ayuda"></p>
   <div id="controles"></div>
   <p id="error" role="alert"></p>
+  <div id="tutorial" hidden>
+    <button type="button" class="boton boton-ayuda" id="ver-tutorial" aria-expanded="false" aria-controls="tutorial-contenido">¿No sabe cuántas semanas tiene? Vea cómo descargar su historia laboral</button>
+    <p id="tutorial-estado" role="status"></p>
+    <div id="tutorial-contenido" role="region" aria-label="Cómo descargar la historia laboral" tabindex="-1" hidden></div>
+  </div>
 </div>
 <div id="resultado" hidden>
   <div class="panel">
@@ -83,7 +87,7 @@
     <label for="resumen">Revise el mensaje antes de compartirlo. Puede editarlo.</label>
     <textarea id="resumen" rows="6" autocomplete="off" spellcheck="false" aria-describedby="error-resumen"></textarea>
     <p class="nota">No incluya datos de salud, documentos ni información de menores. Al abrir WhatsApp compartirá el texto con ese servicio externo. Usted decide si lo envía.</p>
-    <p id="pendiente" class="aviso-ejemplo"><span class="ejemplo">EJEMPLO — por confirmar</span> El número de WhatsApp está pendiente. Puede copiar el texto para su consulta.</p>
+    <!--dato:whatsapp--><p id="pendiente" hidden>WhatsApp no está disponible.</p><!--fin:whatsapp-->
     <button type="button" class="boton" id="whatsapp" disabled>Abrir WhatsApp con el resumen</button>
     <p id="error-resumen" role="alert"></p>
   </div>

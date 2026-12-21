@@ -107,7 +107,7 @@ export function evaluar(datos, respuestas, fecha = fechaColombia()) {
 }
 
 // Número internacional sin +. Nunca usar el número de pagos como contacto.
-const whatsappConfirmado = ''; // EJEMPLO — por confirmar
+const whatsappConfirmado = '573155964247';
 
 export function enlaceWhatsApp(numero, mensaje) {
   if (!/^[1-9]\d{7,14}$/.test(numero) || !mensaje.trim()) return null;
@@ -166,7 +166,68 @@ function iniciarPagina() {
   // Las dos lecturas usan rutas fijas sin respuestas ni datos en la URL.
   const SECCIONES_INFORME = ['que-recibe', 'que-no-incluye', 'ejemplo-ficticio'];
   const SECCIONES_GUIA = ['donde', 'claves', 'que-revisar', 'faltantes', 'corregir'];
-  function panelLectura(id, titulo, abrir, ocultar, secciones, archivo, cargar) {
+  // Páginas oficiales a las que la guía puede enlazar; cualquier otro enlace externo se retira.
+  const OFICIALES = ['ruaf.sispro.gov.co', 'sede.colpensiones.gov.co', 'www.colpensiones.gov.co', 'www.porvenir.com.co', 'www.skandia.co', 'www.proteccion.com', 'www.colfondos.com.co'];
+  const MENSAJE_INFORME = 'Hola, Dariela. Quiero que revise mi historia laboral (servicio pago). ¿Cuál es el valor y cómo le envío el PDF?';
+  function ofrecerInforme() {
+    const url = enlaceWhatsApp(whatsappConfirmado, MENSAJE_INFORME);
+    if (!url) return [crear('p', 'Si prefiere que la abogada revise su historia laboral (servicio pago), podrá pedirlo al final, en «Consultar con Dariela».')];
+    const b = crear('button', 'Quiero que la abogada revise mi historia laboral (servicio pago)');
+    b.type = 'button';
+    b.className = 'boton';
+    b.addEventListener('click', () => { if (autorizado()) window.open(url, '_blank', 'noopener,noreferrer'); });
+    const caja = crear('div', '');
+    caja.className = 'servicio-pago';
+    caja.append(crear('p', 'Si no quiere hacer la cuenta usted mismo, la abogada puede revisar su historia laboral y entregarle un informe. Es un servicio pago: el valor se le informa antes de empezar y nada se envía hasta que usted escriba.'), b);
+    return [caja];
+  }
+  // En el tutorial se pregunta primero la entidad y se muestran solo sus pasos. La respuesta no se guarda ni se envía.
+  const ENTIDADES = [['colpensiones', 'Colpensiones'], ['porvenir', 'Porvenir'], ['proteccion', 'Protección'], ['colfondos', 'Colfondos'], ['skandia', 'Skandia']];
+  function elegirEntidad(trozos) {
+    const raices = trozos.filter(n => n.nodeType === 1);
+    const todos = sel => raices.flatMap(n => [...(n.matches(sel) ? [n] : []), ...n.querySelectorAll(sel)]);
+    const lista = todos('dl')[0], fondos = todos('[data-grupo="fondos"]');
+    const pasos = todos('[data-entidad]').filter(p => p.dataset.entidad !== 'ruaf');
+    if (!lista || pasos.length < ENTIDADES.length) return;
+    // Quien no sabe dónde está afiliado despliega primero cómo averiguarlo; los demás lo dejan plegado.
+    const ruaf = todos('[data-entidad="ruaf"]')[0];
+    let previa = null;
+    if (ruaf) {
+      previa = document.createElement('details');
+      previa.className = 'previa';
+      previa.append(crear('summary', '¿No sabe dónde está afiliado? Despliegue aquí para ver cómo averiguarlo'));
+      const cuerpo = crear('div', '');
+      cuerpo.append(...(ruaf.querySelector('dd') ?? ruaf).childNodes);
+      previa.append(cuerpo);
+      ruaf.remove();
+    }
+    const caja = crear('div', '');
+    caja.className = 'elegir-entidad';
+    caja.setAttribute('role', 'group');
+    caja.setAttribute('aria-label', 'Entidad donde está afiliado');
+    caja.append(crear('p', '¿En qué entidad está afiliado? Elija una para ver solo sus pasos.'));
+    const botones = [];
+    const elegir = clave => {
+      for (const p of pasos) p.hidden = p.dataset.entidad !== clave;
+      for (const f of fondos) f.hidden = !pasos.some(p => !p.hidden && f.contains(p));
+      for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.entidad === clave));
+    };
+    for (const [clave, nombre] of ENTIDADES) {
+      const b = crear('button', nombre);
+      b.type = 'button';
+      b.className = 'boton boton-claro';
+      b.dataset.entidad = clave;
+      b.addEventListener('click', () => elegir(clave));
+      botones.push(b);
+      caja.append(b);
+    }
+    // La lista es un trozo suelto que todavía no está en la página: la caja entra en la misma fila.
+    const lugar = trozos.indexOf(lista);
+    const nuevos = previa ? [previa, caja] : [caja];
+    if (lugar >= 0) trozos.splice(lugar, 0, ...nuevos); else lista.before(...nuevos);
+    elegir('');
+  }
+  function panelLectura(id, titulo, abrir, ocultar, secciones, archivo, cargar, activo, volver) {
     const boton = el('ver-' + id);
     const contenido = el(id + '-contenido');
     const estado = el(id + '-estado');
@@ -209,28 +270,32 @@ function iniciarPagina() {
           for (const enlace of copia.querySelectorAll('a')) {
             enlace.setAttribute('target', '_blank');
             const destino = new URL(enlace.getAttribute('href'), location.href);
-            if (destino.origin !== location.origin || destino.search || destino.hash) {
+            const oficial = destino.protocol === 'https:' && OFICIALES.includes(destino.hostname);
+            if (!oficial && (destino.origin !== location.origin || destino.search || destino.hash)) {
               enlace.replaceWith(...enlace.childNodes);
               continue;
             }
             enlace.setAttribute('rel', 'noopener noreferrer');
-            enlace.append(' (otra pestaña)');
+            if (!/otra pestaña/.test(enlace.textContent)) enlace.append(' (otra pestaña)');
           }
           trozos.push(...copia.childNodes);
         }
-        if (actual !== version || el('resultado').hidden) return;
-        const cerrar = crear('button', 'Ocultar y volver a mi orientación');
+        if (actual !== version || !activo()) return;
+        const cerrar = crear('button', volver ? 'Ocultar y volver a la pregunta' : 'Ocultar y volver a mi orientación');
         cerrar.type = 'button';
         cerrar.className = 'boton boton-claro';
-        cerrar.addEventListener('click', () => { cerrarPanel(); el('orientacion').focus(); });
+        cerrar.addEventListener('click', () => { cerrarPanel(); (volver ? volver() : el('orientacion')).focus(); });
         if (id === 'informe') trozos.push(crear('p', 'Si quiere pedir el informe, use «Consultar con Dariela», más abajo. Nada se envía hasta que usted lo decida.'));
+        if (id === 'tutorial') elegirEntidad(trozos);
+        if (id === 'tutorial') trozos.push(crear('p', 'Cuando tenga el documento, busque el total de semanas y escríbalo en la casilla de arriba. Las páginas de las entidades a veces fallan o piden registrarse: si no lo consigue ahora, puede continuar con «No lo sé o prefiero omitirlo» y recibirá igualmente una orientación.'));
+        if (id !== 'informe') trozos.push(...ofrecerInforme());
         contenido.replaceChildren(...trozos, cerrar);
         contenido.hidden = false;
         estado.replaceChildren();
         boton.textContent = ocultar;
         boton.setAttribute('aria-expanded', 'true');
         boton.disabled = false;
-        if (id === 'guia') contenido.focus();
+        if (id !== 'informe') contenido.focus();
       } catch {
         if (actual !== version) return;
         cerrarPanel();
@@ -243,7 +308,7 @@ function iniciarPagina() {
     }
 
     boton.addEventListener('click', () => {
-      if (el('resultado').hidden || (id === 'guia' && el('guia').hidden)) return;
+      if (!activo()) return;
       if (contenido.hidden) desplegar(); else cerrarPanel();
     });
     return cerrarPanel;
@@ -252,16 +317,28 @@ function iniciarPagina() {
   const cerrarInforme = panelLectura('informe', 'la explicación del informe',
     'Ver qué incluye y un ejemplo ficticio', 'Ocultar la explicación del informe',
     SECCIONES_INFORME, 'informe-historia-laboral.html',
-    () => fetch('./informe-historia-laboral.html', { credentials: 'omit', redirect: 'error' }));
+    () => fetch('./informe-historia-laboral.html', { credentials: 'omit', redirect: 'error' }),
+    () => !el('resultado').hidden);
+  const leerGuia = () => fetch('./como-obtener-y-leer-historia-laboral.html', { credentials: 'omit', redirect: 'error' });
   const cerrarGuia = panelLectura('guia', 'la guía de historia laboral',
     'Cómo obtener y leer mi historia laboral', 'Ocultar la guía de historia laboral',
     SECCIONES_GUIA, 'como-obtener-y-leer-historia-laboral.html',
-    () => fetch('./como-obtener-y-leer-historia-laboral.html', { credentials: 'omit', redirect: 'error' }));
+    leerGuia,
+    () => !el('resultado').hidden && !el('guia').hidden);
+  // El mismo texto, más corto, junto a la pregunta de las semanas.
+  const cerrarTutorial = panelLectura('tutorial', 'los pasos para descargar su historia laboral',
+    '¿No sabe cuántas semanas tiene? Vea cómo descargar su historia laboral', 'Ocultar los pasos',
+    ['donde', 'claves'], 'como-obtener-y-leer-historia-laboral.html',
+    leerGuia,
+    () => !el('paso').hidden && !el('tutorial').hidden,
+    () => el('controles').querySelector('input') ?? el('pregunta'));
 
   function cerrarLecturas() {
     cerrarInforme();
     cerrarGuia();
+    cerrarTutorial();
     el('guia').hidden = true;
+    el('tutorial').hidden = true;
   }
 
   function pintarResultado(r) {
@@ -299,8 +376,11 @@ function iniciarPagina() {
     el('resultado').hidden = Boolean(r.pregunta);
     el('controles').replaceChildren();
     el('error').textContent = '';
+    cerrarTutorial();
+    el('tutorial').hidden = true;
     if (!r.pregunta) return pintarResultado(r);
     const q = r.pregunta;
+    el('tutorial').hidden = !/^semanas/.test(q.campo);
     el('progreso').textContent = 'Pregunta ' + (historia.length + 1);
     el('pregunta').textContent = q.titulo;
     el('ayuda').textContent = q.ayuda;
