@@ -29,6 +29,9 @@
 #tutorial { margin-top: 1.5rem; }
 .servicio-pago { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--linea); border-radius: 8px; }
 .servicio-pago .boton { width: 100%; }
+.elegir-entidad { display: grid; gap: .5rem; margin: 1rem 0; }
+.elegir-entidad p { margin: 0 0 .25rem; font-weight: 600; }
+.elegir-entidad .boton[aria-pressed="true"] { background: var(--principal); color: var(--sobre-principal); }
 .boton-ayuda { background: #1d5fa8; border-color: #1d5fa8; color: #fff; }
 .boton-ayuda:hover { background: #164a85; border-color: #164a85; }
 #informe-contenido, #guia-contenido, #tutorial-contenido { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--linea); }

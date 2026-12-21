@@ -181,6 +181,36 @@ function iniciarPagina() {
     caja.append(crear('p', 'Si no quiere hacer la cuenta usted mismo, la abogada puede revisar su historia laboral y entregarle un informe. Es un servicio pago: el valor se le informa antes de empezar y nada se envía hasta que usted escriba.'), b);
     return [caja];
   }
+  // En el tutorial se pregunta primero la entidad y se muestran solo sus pasos. La respuesta no se guarda ni se envía.
+  const ENTIDADES = [['colpensiones', 'Colpensiones'], ['porvenir', 'Porvenir'], ['proteccion', 'Protección'], ['colfondos', 'Colfondos'], ['skandia', 'Skandia'], ['ruaf', 'No sé dónde estoy afiliado']];
+  function elegirEntidad(trozos) {
+    const raices = trozos.filter(n => n.nodeType === 1);
+    const todos = sel => raices.flatMap(n => [...n.querySelectorAll(sel)]);
+    const lista = todos('dl')[0], pasos = todos('[data-entidad]'), fondos = todos('[data-grupo="fondos"]');
+    if (!lista || pasos.length < ENTIDADES.length) return;
+    const caja = crear('div', '');
+    caja.className = 'elegir-entidad';
+    caja.setAttribute('role', 'group');
+    caja.setAttribute('aria-label', 'Entidad donde está afiliado');
+    caja.append(crear('p', '¿En qué entidad está afiliado? Elija una para ver solo sus pasos.'));
+    const botones = [];
+    const elegir = clave => {
+      for (const p of pasos) p.hidden = p.dataset.entidad !== clave;
+      for (const f of fondos) f.hidden = !pasos.some(p => !p.hidden && f.contains(p));
+      for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.entidad === clave));
+    };
+    for (const [clave, nombre] of ENTIDADES) {
+      const b = crear('button', nombre);
+      b.type = 'button';
+      b.className = 'boton boton-claro';
+      b.dataset.entidad = clave;
+      b.addEventListener('click', () => elegir(clave));
+      botones.push(b);
+      caja.append(b);
+    }
+    lista.before(caja);
+    elegir('');
+  }
   function panelLectura(id, titulo, abrir, ocultar, secciones, archivo, cargar, activo, volver) {
     const boton = el('ver-' + id);
     const contenido = el(id + '-contenido');
@@ -240,6 +270,7 @@ function iniciarPagina() {
         cerrar.className = 'boton boton-claro';
         cerrar.addEventListener('click', () => { cerrarPanel(); (volver ? volver() : el('orientacion')).focus(); });
         if (id === 'informe') trozos.push(crear('p', 'Si quiere pedir el informe, use «Consultar con Dariela», más abajo. Nada se envía hasta que usted lo decida.'));
+        if (id === 'tutorial') elegirEntidad(trozos);
         if (id === 'tutorial') trozos.push(crear('p', 'Cuando tenga el documento, busque el total de semanas y escríbalo en la casilla de arriba. Las páginas de las entidades a veces fallan o piden registrarse: si no lo consigue ahora, puede continuar con «No lo sé o prefiero omitirlo» y recibirá igualmente una orientación.'));
         if (id !== 'informe') trozos.push(...ofrecerInforme());
         contenido.replaceChildren(...trozos, cerrar);
