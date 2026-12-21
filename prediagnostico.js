@@ -107,7 +107,7 @@ export function evaluar(datos, respuestas, fecha = fechaColombia()) {
 }
 
 // Número internacional sin +. Nunca usar el número de pagos como contacto.
-const whatsappConfirmado = ''; // EJEMPLO — por confirmar
+const whatsappConfirmado = '573155964247';
 
 export function enlaceWhatsApp(numero, mensaje) {
   if (!/^[1-9]\d{7,14}$/.test(numero) || !mensaje.trim()) return null;
