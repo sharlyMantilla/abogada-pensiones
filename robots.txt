@@ -1,5 +1,4 @@
-# EJEMPLO — por confirmar. Sustituir el origen por la dirección definitiva en Netlify.
 User-agent: *
 Allow: /
 
-Sitemap: https://ejemplo-por-confirmar.invalid/sitemap.xml
+Sitemap: https://darielapalencia.netlify.app/sitemap.xml
