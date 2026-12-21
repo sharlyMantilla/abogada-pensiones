@@ -167,7 +167,7 @@ function iniciarPagina() {
   const SECCIONES_INFORME = ['que-recibe', 'que-no-incluye', 'ejemplo-ficticio'];
   const SECCIONES_GUIA = ['donde', 'claves', 'que-revisar', 'faltantes', 'corregir'];
   // Páginas oficiales a las que la guía puede enlazar; cualquier otro enlace externo se retira.
-  const OFICIALES = ['sede.colpensiones.gov.co', 'www.colpensiones.gov.co', 'www.porvenir.com.co', 'www.skandia.co', 'www.proteccion.com', 'www.colfondos.com.co'];
+  const OFICIALES = ['ruaf.sispro.gov.co', 'sede.colpensiones.gov.co', 'www.colpensiones.gov.co', 'www.porvenir.com.co', 'www.skandia.co', 'www.proteccion.com', 'www.colfondos.com.co'];
   const MENSAJE_INFORME = 'Hola, Dariela. Quiero que revise mi historia laboral (servicio pago). ¿Cuál es el valor y cómo le envío el PDF?';
   function ofrecerInforme() {
     const url = enlaceWhatsApp(whatsappConfirmado, MENSAJE_INFORME);
