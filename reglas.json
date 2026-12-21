@@ -471,6 +471,85 @@
         "anios": 3
       },
       "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-045",
+      "titulo": "Corrección de datos · reclamo de habeas data",
+      "queDice": "El titular o sus causahabientes pueden reclamar la corrección de datos ante el responsable o encargado. En caso de demora se deben comunicar las razones y la fecha de atención.",
+      "aQuienAplica": "Reclamo de corrección de datos personales sujeto a Ley 1581. Diferenciar de la decisión de reconocimiento de una prestación.",
+      "valor": "15 días hábiles desde el día siguiente al recibo del reclamo. Si no es posible atenderlo a tiempo, hasta 8 días hábiles siguientes al vencimiento inicial, previo informe.",
+      "norma": "Ley 1581 de 2012, arts. 15, numeral 3, y 30.",
+      "sentencia": "No aplica al plazo citado.",
+      "vigenteDesde": "2012-10-18",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_1581_2012.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«quince (15) días hábiles contados a partir del día siguiente a la fecha de su recibo.» […] «ocho (8) días hábiles siguientes al vencimiento»",
+      "revisadaPorDariela": false,
+      "rol": "R-045",
+      "aplicable": true,
+      "parametros": {
+        "dias": 15,
+        "diasProrroga": 8
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-046",
+      "titulo": "Mora patronal · cobro de aportes",
+      "queDice": "Si el empleador incumple su obligación de aportar, la administradora debe gestionar el cobro. La persona afiliada puede solicitar que le informen qué hizo la entidad.",
+      "aQuienAplica": "Trabajadores dependientes afiliados y administradoras de ambos regímenes.",
+      "valor": "Verificar empleador, períodos y gestiones. El recaudo corresponde a la administradora.",
+      "norma": "Ley 100 de 1993, arts. 22, 24 y 151.",
+      "sentencia": "SU-068 de 2022, 2022-02-24.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2022/SU068-22.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Corresponde a las entidades administradoras de los diferentes regímenes adelantar las acciones de cobro»",
+      "revisadaPorDariela": false,
+      "rol": "R-046",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-047",
+      "titulo": "Mora patronal · cómputo de períodos",
+      "queDice": "Cuando la administradora se allana a la mora por cobro negligente o aceptación tardía, debe contar los períodos correspondientes. Si hay dudas fundadas sobre la relación laboral, revisar las pruebas de cada período.",
+      "aQuienAplica": "Trabajador dependiente afiliado con vínculo laboral acreditado durante la mora. Distinguir de falta de afiliación, retiro o vacíos sin soporte.",
+      "valor": "Computar los tiempos en mora bajo los supuestos indicados. Sin inclusión automática de todo vacío ni exigencia de cobro previo al afiliado.",
+      "norma": "Ley 100 de 1993, arts. 22 y 24.",
+      "sentencia": "SU-068 de 2022, 2022-02-24.",
+      "vigenteDesde": "2022-02-24",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2022/SU068-22.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«contabilizar los tiempos en mora patronal»",
+      "revisadaPorDariela": false,
+      "rol": "R-047",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-048",
+      "titulo": "Historia laboral · exactitud y corrección",
+      "queDice": "La administradora debe mantener información fiable y contestar de manera completa las solicitudes de corrección. La sola mora patronal no permite eliminar semanas.",
+      "aQuienAplica": "Afiliados con inconsistencias en su historia laboral. Para períodos laborados en mora, verificar R-046 y R-047.",
+      "valor": "Solicitar verificación por período y respuesta completa. No trasladar al afiliado la gestión del cobro del empleador.",
+      "norma": "Ley 100 de 1993, art. 24. Ley 1581 de 2012, art. 15.",
+      "sentencia": "T-185 de 2026, 2026-06-19, fundamentos 61 y 62.",
+      "vigenteDesde": "2026-06-19",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2026/T-185-26.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«responder de manera completa las solicitudes de corrección» […] «no es admisible suprimir semanas de cotización por la sola existencia de mora patronal.»",
+      "revisadaPorDariela": false,
+      "rol": "R-048",
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
     }
   ],
   "relevos": [],
@@ -583,26 +662,6 @@
     {
       "id": "R-044",
       "titulo": "Trámites de pago de mesadas",
-      "motivo": "nueva ficha pendiente de integración"
-    },
-    {
-      "id": "R-045",
-      "titulo": "Corrección de datos · reclamo de habeas data",
-      "motivo": "nueva ficha pendiente de integración"
-    },
-    {
-      "id": "R-046",
-      "titulo": "Mora patronal · cobro de aportes",
-      "motivo": "nueva ficha pendiente de integración"
-    },
-    {
-      "id": "R-047",
-      "titulo": "Mora patronal · cómputo de períodos",
-      "motivo": "nueva ficha pendiente de integración"
-    },
-    {
-      "id": "R-048",
-      "titulo": "Historia laboral · exactitud y corrección",
       "motivo": "nueva ficha pendiente de integración"
     }
   ],
@@ -727,7 +786,7 @@
       "inicio": {
         "campo": "motivo",
         "titulo": "¿Qué quiere revisar?",
-        "siguiente": "regimen",
+        "siguiente": "entrada",
         "opciones": [
           [
             "vejez",
@@ -744,9 +803,23 @@
           [
             "traslado",
             "Traslado de régimen"
+          ],
+          [
+            "historia",
+            "Semanas o pagos que no aparecen en mi historia laboral"
           ]
         ],
         "ayuda": ""
+      },
+      "entrada": {
+        "condicion": [
+          "=",
+          "@motivo",
+          "historia"
+        ],
+        "cumple": "tieneHistoria",
+        "otro": "regimen",
+        "usar": []
       },
       "regimen": {
         "campo": "regimen",
@@ -1686,6 +1759,126 @@
         "titulo": "Conviene revisar el caso",
         "detalle": "Los datos no bastan para la vía de estudios. Revise otras condiciones, como invalidez y dependencia económica. Dariela puede revisar el vínculo, los documentos y si existen otros posibles beneficiarios.",
         "usar": []
+      },
+      "tieneHistoria": {
+        "campo": "tieneHistoria",
+        "titulo": "¿Ya tiene el reporte de su historia laboral?",
+        "siguiente": "conHistoria",
+        "opciones": [
+          [
+            "si",
+            "Sí, lo tengo"
+          ],
+          [
+            "no",
+            "No lo tengo o no sé cuántas semanas tengo"
+          ]
+        ],
+        "ayuda": "Es el reporte de semanas cotizadas que entrega Colpensiones o su fondo de pensiones."
+      },
+      "conHistoria": {
+        "condicion": [
+          "=",
+          "@tieneHistoria",
+          "si"
+        ],
+        "cumple": "vacio",
+        "otro": "sinHistoria",
+        "usar": []
+      },
+      "sinHistoria": {
+        "resultado": "pedir_historia_laboral",
+        "titulo": "Empiece por pedir su historia laboral",
+        "detalle": "Sin el reporte no es posible saber cuántas semanas tiene ni cuáles faltan, y aquí no se estiman. Pida a su administradora el reporte completo de su historia laboral y compárelo, período por período, con los trabajos que tuvo. La administradora debe mantener esa información fiable y contestar de manera completa las solicitudes de corrección. Si al revisarlo encuentra períodos que no aparecen, vuelva a esta opción o consulte con Dariela.",
+        "usar": [
+          "R-048"
+        ]
+      },
+      "vacio": {
+        "campo": "vacio",
+        "titulo": "¿Qué pasa con los períodos que no aparecen?",
+        "siguiente": "tipoVacio",
+        "opciones": [
+          [
+            "mora",
+            "Trabajé como empleado en esos períodos y los aportes no aparecen"
+          ],
+          [
+            "incierto",
+            "Hay períodos en blanco y no tengo claro si estaba afiliado o si hubo contrato"
+          ],
+          [
+            "nosabe",
+            "No lo sé"
+          ]
+        ],
+        "ayuda": "No escriba nombres de empleadores ni números de documento. Aquí no hacen falta."
+      },
+      "tipoVacio": {
+        "condicion": [
+          "=",
+          "@vacio",
+          "mora"
+        ],
+        "cumple": "soportes",
+        "otro": "vacioIncierto",
+        "usar": []
+      },
+      "soportes": {
+        "campo": "soportes",
+        "titulo": "¿Conserva algún documento de esa relación laboral?",
+        "siguiente": "conSoportes",
+        "opciones": [
+          [
+            true,
+            "Sí"
+          ],
+          [
+            false,
+            "No, o no estoy seguro"
+          ]
+        ],
+        "ayuda": "Por ejemplo contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período. No escriba nombres de empleadores ni números de documento. Aquí no hacen falta."
+      },
+      "conSoportes": {
+        "condicion": [
+          "=",
+          "@soportes",
+          true
+        ],
+        "cumple": "mora",
+        "otro": "sinSoportes",
+        "usar": []
+      },
+      "mora": {
+        "resultado": "revisar_mora_patronal",
+        "titulo": "Puede pedir que revisen los períodos en mora",
+        "detalle": "Cuando el empleador no pagó los aportes, el cobro le corresponde a la administradora, y usted puede pedirle que informe qué gestiones hizo. Si la relación laboral está acreditada y la administradora no cobró o aceptó el pago tardío, debe contar esos períodos. La sola mora del empleador no permite eliminar semanas. Soportes para revisar: contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período. Con ellos se pide la verificación período por período. El reclamo de corrección de datos debe atenderse en {#R-045.dias} días hábiles, ampliables hasta {#R-045.diasProrroga} más si la entidad informa antes las razones. Este prediagnóstico no suma ni estima semanas. Cuántas se reconozcan depende de la revisión de cada período.",
+        "usar": [
+          "R-045",
+          "R-046",
+          "R-047",
+          "R-048"
+        ]
+      },
+      "sinSoportes": {
+        "resultado": "reunir_soportes",
+        "titulo": "Primero reúna pruebas de la relación laboral",
+        "detalle": "La regla que obliga a contar períodos en mora parte de una relación laboral acreditada durante esos períodos. Antes de reclamar, intente conseguir contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período. Si hay dudas fundadas sobre la relación laboral, se revisan las pruebas de cada período. Aun sin soportes, puede pedir a la administradora que verifique cada período y que le informe qué gestiones de cobro hizo. Este prediagnóstico no suma ni estima semanas. Cuántas se reconozcan depende de la revisión de cada período.",
+        "usar": [
+          "R-046",
+          "R-047",
+          "R-048"
+        ]
+      },
+      "vacioIncierto": {
+        "resultado": "aclarar_vacios",
+        "titulo": "Hay que aclarar cada período antes de reclamarlo",
+        "detalle": "No todo período en blanco se cuenta. Es distinto un período trabajado en el que el empleador no pagó, de uno en el que faltó la afiliación, hubo retiro o no hay ningún soporte. Revise el reporte período por período y anote, para cada vacío, si trabajaba como empleado y qué documento lo prueba (contrato, certificaciones laborales y comprobantes de pago o de descuento de cada período). Puede pedir a la administradora la verificación por período y una respuesta completa. Este prediagnóstico no suma ni estima semanas. Cuántas se reconozcan depende de la revisión de cada período.",
+        "usar": [
+          "R-047",
+          "R-048"
+        ]
       }
     },
     "temasPrivados": [
