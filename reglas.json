@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "fechaCorte": "2026-12-20",
+  "ultimaConsulta": "2026-12-20",
+  "revisarSistemaAntesDe": "2027-04-01",
+  "aviso": "Orientación general. No es concepto jurídico ni cálculo definitivo. Consulte a Dariela antes de decidir.",
+  "reglas": [
+    {
+      "id": "R-001",
+      "titulo": "Edad ordinaria en prima media (RPM)",
+      "queDice": "Para la pensión ordinaria se necesitan tanto la edad como las semanas. Ver R-002 y R-003.",
+      "aQuienAplica": "Afiliados al RPM bajo la Ley 100, sin régimen especial ni transición anterior.",
+      "valor": "Mujer ≥ 57 años cumplidos. Hombre ≥ 62 años cumplidos.",
+      "norma": "Ley 100 de 1993, art. 33.1, modificado por Ley 797 de 2003, art. 9.",
+      "sentencia": "No aplica al valor de edad.",
+      "vigenteDesde": "2014-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0797_2003.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«cincuenta y siete (57) años de edad para la mujer, y sesenta y dos (62) años para el hombre.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "edadMujer": 57,
+        "edadHombre": 62
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-002",
+      "titulo": "Semanas ordinarias en el RPM · base general",
+      "queDice": "El aumento gradual llegó a 1300 semanas en 2015. Desde 2026 se usa R-003 para mujeres.",
+      "aQuienAplica": "Hombres en el RPM ordinario desde 2015 y mujeres de 2015 a 2025.",
+      "valor": "≥ 1300 semanas. Para mujeres, solo hasta 2025-12-31.",
+      "norma": "Ley 100 de 1993, art. 33.2, modificado por Ley 797 de 2003, art. 9.",
+      "sentencia": "C-197 de 2023, 2023-06-01, efectos diferidos para mujeres.",
+      "vigenteDesde": "2015-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/c-197_2023.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«hasta llegar a 1.300 semanas en el año 2015.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "semanas": 1300
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-003",
+      "titulo": "RPM para mujeres · reducción gradual de semanas",
+      "queDice": "La Corte dispuso una reducción supletoria si el Congreso no establece el régimen indicado dentro del plazo. Se parte de 1300 semanas, se restan 50 en 2026 y otras 25 por año desde 2027, con piso de 1000.",
+      "aQuienAplica": "Mujeres bajo el art. 33 del RPM ordinario. Verificar la norma aplicable al año de causación y revisar R-012 a R-017 al cambiar el sistema.",
+      "valor": "2026 = 1250 semanas. Desde 2027, mínimo requerido = max(1000, 1250 − 25 × (año − 2026)). En 2027 da 1225. Usar solo si sigue aplicando la regla supletoria.",
+      "norma": "Ley 100 de 1993, art. 33.2, modificado por Ley 797 de 2003, art. 9.",
+      "sentencia": "C-197 de 2023, 2023-06-01, resolutivo primero.",
+      "vigenteDesde": "2026-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2023/C-197-23.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«se disminuirá en 50 semanas» […] «se disminuirá en 25 semanas cada año hasta llegar a 1000 semanas.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "piso": 1000,
+        "base": 1250,
+        "reduccionAnual": 25,
+        "anioBase": 2026,
+        "supletoria": true
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-004",
+      "titulo": "Ahorro individual (RAIS) · pensión por capital",
+      "queDice": "La edad se puede escoger si el capital financia la pensión exigida, incluido el bono pensional si procede. Pedir la proyección del fondo antes de concluir que falta capital.",
+      "aQuienAplica": "Afiliados al RAIS por la vía de capital suficiente.",
+      "valor": "Mesada > 110 % del salario mínimo mensual vigente al expedirse la Ley 100, actualizado anualmente por IPC del DANE. Sin edad ni semanas fijas por esta vía. Si falta proyección, remitir a revisión.",
+      "norma": "Ley 100 de 1993, arts. 64 y 151.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«a la edad que escojan» […] «superior al 110% del salario mínimo legal mensual vigente a la fecha de expedición de esta Ley»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "porcentajeEstricto": 110
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-005",
+      "titulo": "RAIS · garantía de pensión mínima",
+      "queDice": "Si el ahorro no alcanza para financiar la pensión mínima, el Estado puede completar lo que falta cuando se cumplan edad y semanas. Revisar esta vía por separado de R-004.",
+      "aQuienAplica": "Afiliados al RAIS con capital insuficiente para la mínima.",
+      "valor": "Edad ≥ 62 años para hombres o ≥ 57 para mujeres. Mínimo 1150 semanas para hombres y, hasta 2025-12-31, para mujeres. Desde 2026 ver R-006 para ellas.",
+      "norma": "Ley 100 de 1993, arts. 65 y 151.",
+      "sentencia": "C-054 de 2024, 2024-02-22, efectos diferidos para mujeres.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/c-054_2024.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«sesenta y dos (62) años de edad si son hombres y cincuenta y siete (57) si son mujeres» […] «mil ciento cincuenta semanas (1.150)»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "edadHombre": 62,
+        "edadMujer": 57,
+        "semanas": 1150
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-006",
+      "titulo": "RAIS para mujeres · reducción en la garantía mínima",
+      "queDice": "Si el Congreso no adopta las medidas indicadas en el plazo señalado, se restan 15 semanas por año desde 2026 a la base de 1150. Se conserva la edad de R-005.",
+      "aQuienAplica": "Mujeres en el RAIS que no financian la mínima, únicamente para la garantía estatal.",
+      "valor": "Desde 2026, mínimo requerido = max(1000, 1150 − 15 × (año − 2025)). En 2026 da 1135 y en 2027 da 1120. Usar solo si sigue aplicando la regla supletoria.",
+      "norma": "Ley 100 de 1993, art. 65.",
+      "sentencia": "C-054 de 2024, 2024-02-22, resolutivo segundo.",
+      "vigenteDesde": "2026-01-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2024/C-054-24.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«a partir del 1° de enero de 2026» […] «disminuirá en 15 cada año hasta llegar a 1000 semanas.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "piso": 1000,
+        "base": 1150,
+        "reduccionAnual": 15,
+        "anioBase": 2025,
+        "supletoria": true
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-018",
+      "titulo": "Indemnización sustitutiva de la pensión de vejez (RPM)",
+      "queDice": "Quien ya cumplió la edad de pensión, no alcanzó las semanas y declara que no puede seguir cotizando, puede pedir una suma única en lugar de la pensión. Antes de pedirla conviene revisar la historia laboral: recibirla puede cerrar otros caminos (ver R-027).",
+      "aQuienAplica": "Afiliados al régimen de prima media (Colpensiones) con la edad de R-001 cumplida y menos semanas que las de R-002 o R-003.",
+      "valor": "Edad de R-001 cumplida Y semanas por debajo del mínimo Y declaración de imposibilidad de seguir cotizando. No calcular el monto en el prediagnóstico.",
+      "norma": "Ley 100 de 1993, art. 37.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Las personas que habiendo cumplido la edad para obtener la pensión de vejez no hayan cotizado el mínimo de semanas exigidas, y declaren su imposibilidad de continuar cotizando, tendrán derecho a recibir, en sustitución, una indemnización»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-019",
+      "titulo": "Devolución de saldos (RAIS)",
+      "queDice": "En un fondo privado, quien llega a la edad sin las semanas mínimas y sin capital suficiente para una pensión de al menos un salario mínimo puede pedir que le devuelvan lo ahorrado, o seguir cotizando.",
+      "aQuienAplica": "Afiliados al régimen de ahorro individual (fondos privados) que no cumplen R-004 ni R-005 (o R-006 para mujeres).",
+      "valor": "Edad de R-005 cumplida (62 hombre, 57 mujer) Y semanas por debajo del mínimo de la garantía Y capital insuficiente para una pensión de un salario mínimo. Opciones: devolución del capital con rendimientos y bono pensional si lo hay, o seguir cotizando.",
+      "norma": "Ley 100 de 1993, art. 66, en relación con el art. 65.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«no hayan acumulado el capital necesario para financiar una pensión por lo menos igual al salario mínimo, tendrán derecho a la devolución del capital acumulado en su cuenta de ahorro individual, incluidos los rendimientos financieros y el valor del bono pensional, si a éste hubiere lugar, o a continuar cotizando hasta alcanzar el derecho.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-020",
+      "titulo": "Invalidez · pérdida de capacidad laboral",
+      "queDice": "Para la pensión de invalidez de origen común la persona debe tener calificada una pérdida de capacidad laboral del 50 % o más. El prediagnóstico pregunta si existe dictamen; no lo reemplaza.",
+      "aQuienAplica": "Afiliados de ambos regímenes, invalidez de origen no laboral y no provocada intencionalmente.",
+      "valor": "Pérdida de capacidad laboral ≥ 50 %. Se necesita además R-021, R-023 o R-033.",
+      "norma": "Ley 100 de 1993, art. 38.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«se considera inválida la persona que por cualquier causa de origen no profesional, no provocada intencionalmente, hubiere perdido el 50% o más de su capacidad laboral.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "porcentajePCL": 50
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-021",
+      "titulo": "Invalidez · semanas exigidas",
+      "queDice": "Además de la calificación, se piden 50 semanas cotizadas en los tres años anteriores. En enfermedad se cuentan hacia atrás desde la fecha de estructuración; en accidente, desde el hecho que lo causó. La fidelidad al sistema ya no se exige (ver R-022).",
+      "aQuienAplica": "Afiliados de ambos regímenes con R-020 cumplida, que no estén en los casos más favorables de R-023 (jóvenes hasta 26 años) o R-033.",
+      "valor": "≥ 50 semanas dentro de los 3 años inmediatamente anteriores a la fecha de estructuración (enfermedad) o al hecho causante (accidente).",
+      "norma": "Ley 100 de 1993, art. 39, numerales 1 y 2, modificado por Ley 860 de 2003, art. 1.",
+      "sentencia": "C-428 de 2009 (ver R-022).",
+      "vigenteDesde": "2003-12-29 (fecha de publicación de la Ley 860 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Que haya cotizado cincuenta (50) semanas dentro de los últimos tres (3) años inmediatamente anteriores a la fecha de estructuración» […] «Que haya cotizado cincuenta (50) semanas dentro de los últimos tres (3) años inmediatamente anteriores al hecho causante de la misma»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "semanas": 50,
+        "anios": 3
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-022",
+      "titulo": "Invalidez · la fidelidad al sistema no se exige",
+      "queDice": "La Corte Constitucional retiró el requisito de haber cotizado el 20 % del tiempo entre los 20 años de edad y la calificación. El prediagnóstico no lo pregunta ni lo aplica.",
+      "aQuienAplica": "Todos los casos de R-021.",
+      "valor": "No exigir fidelidad de cotización. Solo R-020 más R-021 (o R-023, o R-033).",
+      "norma": "Ley 860 de 2003, art. 1, numerales 1 y 2.",
+      "sentencia": "C-428 de 2009, 2009-07-01, resolutivos primero y segundo.",
+      "vigenteDesde": "2009-07-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2009/C-428-09.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«y su fidelidad de cotización para con el sistema sea al menos del veinte por ciento (20%) del tiempo transcurrido entre el momento en que cumplió veinte (20) años de edad y la fecha de la primera calificación del estado de invalidez» […] «la cual se declarará INEXEQUIBLE.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-023",
+      "titulo": "Invalidez · jóvenes hasta 26 años",
+      "queDice": "La ley pide menos semanas a los menores de 20 años: 26 en el último año. La Corte Constitucional ordenó aplicar esa regla, cuando sea más favorable, a toda la población joven, que por ahora llega hasta los 26 años de edad inclusive.",
+      "aQuienAplica": "Afiliados de ambos regímenes con R-020 cumplida y 26 años de edad o menos. Se compara con R-021 y R-033 y se usa la que más favorezca a la persona.",
+      "valor": "Edad ≤ 26 años (inclusive) Y ≥ 26 semanas cotizadas en el último año inmediatamente anterior al hecho causante de la invalidez o a su declaratoria. Ejemplo de comprobación: 24 años y 26 semanas en el último año cumple esta ficha aunque no tenga las 50 semanas de R-021. Si la persona tiene entre 20 y 26 años, el resumen lo dice y recomienda revisión de la abogada, porque el límite de edad depende de la jurisprudencia.",
+      "norma": "Ley 100 de 1993, art. 39, parágrafo 1, modificado por Ley 860 de 2003, art. 1.",
+      "sentencia": "C-020 de 2015, 2015-01-21, resolutivo único y fundamentos 60 y 61.",
+      "vigenteDesde": "2015-01-21",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2015/c-020-15.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los menores de veinte (20) años de edad sólo deberán acreditar que han cotizado veintiséis (26) semanas en el último año inmediatamente anterior al hecho causante de su invalidez o su declaratoria» […] «EN EL ENTENDIDO de que se aplique, en cuanto sea más favorable, a toda la población joven» […] «se debe aplicar a la población que tenga hasta 26 años de edad, inclusive.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "edadMaxima": 26,
+        "semanas": 26,
+        "anios": 1
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-024",
+      "titulo": "Invalidez en fondos privados (RAIS) · mismas reglas",
+      "queDice": "En el régimen de ahorro individual la invalidez se rige por las mismas normas que en prima media. El prediagnóstico usa R-020 a R-023 y R-033 para los dos regímenes.",
+      "aQuienAplica": "Afiliados al RAIS.",
+      "valor": "Aplicar R-020, R-021, R-022, R-023 y R-033 sin distinguir régimen.",
+      "norma": "Ley 100 de 1993, art. 69.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«El estado de invalidez, los requisitos para obtener la pensión de invalidez, el monto y el sistema de su calificación en el régimen de ahorro individual con solidaridad, se regirá por las disposiciones contenidas en los artículos»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-025",
+      "titulo": "Sobrevivientes · cuándo se causa y semanas",
+      "queDice": "La familia tiene derecho si quien falleció ya era pensionado por vejez o invalidez, o si era afiliado y había cotizado 50 semanas en los tres años anteriores a su muerte. La fidelidad al sistema ya no se exige (ver R-026).",
+      "aQuienAplica": "Grupo familiar de un pensionado o de un afiliado fallecido, en ambos regímenes (ver R-031).",
+      "valor": "Fallecido pensionado por vejez o invalidez de origen común: sin requisito de semanas. Fallecido afiliado: ≥ 50 semanas dentro de los 3 años inmediatamente anteriores al fallecimiento. Si no las tiene, revisar R-027.",
+      "norma": "Ley 100 de 1993, art. 46, modificado por Ley 797 de 2003, art. 12.",
+      "sentencia": "C-556 de 2009 (ver R-026).",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los miembros del grupo familiar del pensionado por vejez o invalidez por riesgo común que fallezca y,» […] «siempre y cuando éste hubiere cotizado cincuenta semanas dentro de los tres últimos años inmediatamente anteriores al fallecimiento»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "semanas": 50,
+        "anios": 3
+      },
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-026",
+      "titulo": "Sobrevivientes · la fidelidad al sistema no se exige",
+      "queDice": "La Corte Constitucional retiró los literales que pedían un porcentaje de fidelidad de cotización según la edad del afiliado fallecido. El prediagnóstico no los aplica.",
+      "aQuienAplica": "Todos los casos de afiliado fallecido de R-025.",
+      "valor": "No exigir fidelidad de cotización. Basta R-025 o R-027.",
+      "norma": "Ley 797 de 2003, art. 12, literales a) y b).",
+      "sentencia": "C-556 de 2009, 2009-08-20.",
+      "vigenteDesde": "2009-08-20",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2009/C-556-09.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Declarar INEXEQUIBLES los literales a) y b) del artículo 12 de la Ley 797 de 2003»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-027",
+      "titulo": "Sobrevivientes · afiliado que ya tenía las semanas de vejez",
+      "queDice": "Si el afiliado fallecido ya había completado las semanas mínimas de la pensión de vejez en prima media y no había recibido indemnización sustitutiva ni devolución de saldos, su familia tiene derecho a la pensión de sobrevivientes aunque no tenga las 50 semanas recientes.",
+      "aQuienAplica": "Grupo familiar de un afiliado fallecido que no cumple las 50 semanas de R-025.",
+      "valor": "Semanas del fallecido ≥ mínimo de vejez del RPM (R-002 o R-003) Y sin indemnización sustitutiva (R-018) ni devolución de saldos (R-019) tramitada o recibida. Monto: no calcular en el prediagnóstico.",
+      "norma": "Ley 100 de 1993, art. 46, parágrafo 1, modificado por Ley 797 de 2003, art. 12.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«sin que haya tramitado o recibido una indemnización sustitutiva de la pensión de vejez o la devolución de saldos de que trata el artículo 66 de esta ley, los beneficiarios a que se refiere el numeral 2 de este artículo tendrán derecho a la pensión de sobrevivientes, en los términos de esta ley.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-028",
+      "titulo": "Sobrevivientes · cónyuge o compañero(a) permanente",
+      "queDice": "El cónyuge o compañero(a) recibe la pensión de por vida si tenía 30 años o más al fallecer el causante, o si tuvo hijos con él. Si tenía menos de 30 y no tuvo hijos con el causante, la recibe por un máximo de 20 años. Si el fallecido era pensionado, se exige además convivencia de al menos cinco años continuos antes de la muerte.",
+      "aQuienAplica": "Cónyuge o compañero(a) permanente sobreviviente. Los casos de convivencia simultánea o de separación de hecho se remiten a la abogada: la fuente marca esos apartes como condicionalmente exequibles.",
+      "valor": "Edad del beneficiario al fallecimiento ≥ 30, o con hijos del causante: vitalicia. < 30 y sin hijos con el causante: temporal, máximo 20 años. Fallecido pensionado: convivencia ≥ 5 años continuos anteriores a la muerte. La convivencia exigida cuando el fallecido era afiliado no se afirma aquí: remitir a revisión.",
+      "norma": "Ley 100 de 1993, art. 47, literales a) y b), modificado por Ley 797 de 2003, art. 13.",
+      "sentencia": "La fuente indica exequibilidad condicionada de las expresiones «compañera o compañero permanente» y del aparte sobre convivencia simultánea; sentencias pendientes de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«haya convivido con el fallecido no menos de cinco (5) años continuos con anterioridad a su muerte» […] «tenga menos de 30 años de edad, y no haya procreado hijos con este. La pensión temporal se pagará mientras el beneficiario viva y tendrá una duración máxima de 20 años.» […] «Si tiene hijos con el causante aplicará el literal a).»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "edad": 30,
+        "aniosTemporal": 20,
+        "aniosConvivencia": 5
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-029",
+      "titulo": "Sobrevivientes · hijos",
+      "queDice": "Son beneficiarios los hijos menores de 18 años; los de 18 a 25 años que no pueden trabajar por estar estudiando y dependían económicamente del fallecido; y los hijos con invalidez que dependían de él, mientras dure la invalidez.",
+      "aQuienAplica": "Hijos del pensionado o afiliado fallecido. Los hijos de crianza tienen un literal propio (literal f, adicionado por la Ley 2388 de 2024) que no se detalla en esta ficha: remitir a la abogada.",
+      "valor": "Hijo < 18 años: beneficiario. Hijo de 18 a 25 años: incapacitado para trabajar por razón de sus estudios, con condición de estudiante acreditada, y dependiente económico del causante al momento de la muerte. Hijo con invalidez (criterio de R-020) y dependiente económico: sin límite de edad mientras subsista la invalidez. La fuente muestra tachados, por inexequibles, los apartes «y cumplan con el mínimo de condiciones académicas que establezca el Gobierno» y «esto es, que no tienen ingresos adicionales»: no se exigen.",
+      "norma": "Ley 100 de 1993, art. 47, literal c), modificado por Ley 797 de 2003, art. 13.",
+      "sentencia": "Apartes inexequibles según la fuente; sentencias pendientes de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los hijos menores de 18 años; los hijos mayores de 18 años y hasta los 25 años» […] «incapacitados para trabajar por razón de sus estudios y si dependían económicamente del causante al momento de su muerte, siempre y cuando acrediten debidamente su condición de estudiantes» […] «Para determinar cuando hay invalidez se aplicará el criterio previsto por el artículo 38 de la Ley 100 de 1993;»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "mayoriaEdad": 18,
+        "edadMaximaEstudios": 25
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-030",
+      "titulo": "Sobrevivientes · padres y hermanos",
+      "queDice": "Si no hay cónyuge, compañero(a) ni hijos con derecho, la pensión puede corresponder a los padres que dependían económicamente del fallecido. Si tampoco hay padres con derecho, a los hermanos con invalidez que dependían de él.",
+      "aQuienAplica": "Padres y hermanos del pensionado o afiliado fallecido, en ese orden y solo a falta de los anteriores.",
+      "valor": "Padres: dependencia económica del causante, sin cónyuge, compañero(a) ni hijos con derecho. La fuente muestra tachada, por inexequible, la expresión «de forma total y absoluta»: no se exige dependencia total. Hermanos: con invalidez y dependencia económica, sin ninguno de los anteriores; la fuente marca este literal como condicionalmente exequible, por lo que se remite a revisión.",
+      "norma": "Ley 100 de 1993, art. 47, literales d) y e), modificado por Ley 797 de 2003, art. 13.",
+      "sentencia": "Aparte inexequible del literal d) y condicionamiento del literal e) según la fuente; sentencias pendientes de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«A falta de cónyuge, compañero o compañera permanente e hijos con derecho, serán beneficiarios los padres del causante si dependían económicamente» […] «A falta de cónyuge, compañero o compañera permanente, padres e hijos con derecho, serán beneficiarios los hermanos inválidos del causante si dependían económicamente de»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-031",
+      "titulo": "Sobrevivientes en fondos privados (RAIS) · mismas reglas",
+      "queDice": "En el régimen de ahorro individual los requisitos de la pensión de sobrevivientes son los mismos de prima media, y los beneficiarios están descritos con el mismo texto. El prediagnóstico usa R-025 a R-030 para los dos regímenes.",
+      "aQuienAplica": "Grupo familiar de pensionados o afiliados fallecidos del RAIS.",
+      "valor": "Aplicar R-025 a R-030 sin distinguir régimen.",
+      "norma": "Ley 100 de 1993, arts. 73 y 74 (este último modificado por Ley 797 de 2003, art. 13).",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "1994-04-01",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Los requisitos para obtener la pensión de sobrevivientes en el régimen de capitalización individual con solidaridad así como su monto, se regirán por las disposiciones contenidas en los artículos»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {},
+      "requiereRevisionIndividual": false
+    },
+    {
+      "id": "R-032",
+      "titulo": "Traslado de régimen · permanencia mínima y últimos diez años",
+      "queDice": "Una persona solo puede cambiar de régimen una vez cada cinco años, y ya no puede cambiarse cuando le faltan diez años o menos para la edad de pensión. La ventana especial de traslado de la reforma ya venció (ver R-011).",
+      "aQuienAplica": "Afiliados de ambos regímenes que quieran pasar de Colpensiones a un fondo privado o al revés. Quienes vienen del régimen de transición o ya iniciaron un traslado se remiten a la abogada: la fuente marca la restricción como condicionalmente exequible y esa condición no se consultó en esta tarea.",
+      "valor": "Permanencia ≥ 5 años desde la última selección de régimen. Sin traslado si faltan 10 años o menos para la edad de R-001: con las edades vigentes, mujer con 47 años cumplidos o más y hombre con 52 años cumplidos o más (cálculo propio: 57 − 10 y 62 − 10).",
+      "norma": "Ley 100 de 1993, art. 13, literal e), modificado por Ley 797 de 2003, art. 2.",
+      "sentencia": "Exequibilidad condicionada según la fuente; sentencia pendiente de consultar.",
+      "vigenteDesde": "2003-01-29 (fecha de publicación de la Ley 797 en el Diario Oficial; la restricción de los diez años rige, según el texto, un año después de la vigencia de esa ley)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Una vez efectuada la selección inicial, estos sólo podrán trasladarse de régimen por una sola vez cada cinco (5) años, contados a partir de la selección inicial. Después de un (1) año de la vigencia de la presente ley, el afiliado no podrá trasladarse de régimen cuando le faltaren diez (10) años o menos para cumplir la edad para tener derecho a la pensión de vejez»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "permanenciaAnios": 5,
+        "aniosBloqueo": 10
+      },
+      "requiereRevisionIndividual": true
+    },
+    {
+      "id": "R-033",
+      "titulo": "Invalidez · quien ya tiene el 75 % de las semanas de vejez",
+      "queDice": "A quien ya cotizó al menos el 75 % de las semanas mínimas de la pensión de vejez solo se le piden 25 semanas en los últimos tres años, en lugar de 50.",
+      "aQuienAplica": "Afiliados de ambos regímenes con R-020 cumplida y semanas totales de al menos el 75 % del mínimo de vejez.",
+      "valor": "Semanas totales ≥ 75 % de las semanas mínimas de vejez Y ≥ 25 semanas en los últimos 3 años. Con el mínimo de 1300 semanas de R-002 el 75 % son 975 semanas (cálculo propio: 1300 × 0,75). Para mujeres, si el mínimo aplicable es el de R-003, el 75 % se calcula sobre ese mínimo y el caso se remite a revisión de la abogada.",
+      "norma": "Ley 100 de 1993, art. 39, parágrafo 2, modificado por Ley 860 de 2003, art. 1.",
+      "sentencia": "No aplica al valor citado.",
+      "vigenteDesde": "2003-12-29 (fecha de publicación de la Ley 860 en el Diario Oficial; la fecha exacta de vigencia queda para revisión de Dariela)",
+      "vigenteHasta": "sin fecha de fin",
+      "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "consultadaEl": "2026-12-20",
+      "textoCitado": "«Cuando el afiliado haya cotizado por lo menos el 75% de las semanas mínimas requeridas para acceder a la pensión de vejez, solo se requerirá que haya cotizado 25 semanas en los últimos tres (3) años.»",
+      "revisadaPorDariela": false,
+      "aplicable": true,
+      "parametros": {
+        "porcentajeSemanas": 75,
+        "semanas": 25,
+        "anios": 3
+      },
+      "requiereRevisionIndividual": true
+    }
+  ],
+  "excluidas": [
+    {
+      "id": "R-007",
+      "titulo": "Transición histórica · acceso al régimen anterior",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-008",
+      "titulo": "Transición histórica · prórroga excepcional",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-009",
+      "titulo": "Reforma · suspensión histórica y excepciones",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-010",
+      "titulo": "Selección inicial de administradora complementaria",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-011",
+      "titulo": "Oportunidad especial de traslado · plazo original",
+      "motivo": "vencida"
+    },
+    {
+      "id": "R-012",
+      "titulo": "Reforma · vigencia de la ley y comienzo del sistema",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-013",
+      "titulo": "Reforma · disposiciones devueltas a la Cámara",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-014",
+      "titulo": "Reforma · suspensión de términos judiciales",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-015",
+      "titulo": "Reforma · incidente de impacto fiscal",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-016",
+      "titulo": "Reforma · respuesta a Colpensiones",
+      "motivo": "solo contexto histórico o de reforma"
+    },
+    {
+      "id": "R-017",
+      "titulo": "Transición del nuevo sistema · umbral futuro",
+      "motivo": "futura"
+    }
+  ]
+}
