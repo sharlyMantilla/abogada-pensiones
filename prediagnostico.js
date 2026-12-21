@@ -176,7 +176,10 @@ function iniciarPagina() {
     b.type = 'button';
     b.className = 'boton';
     b.addEventListener('click', () => { if (autorizado()) window.open(url, '_blank', 'noopener,noreferrer'); });
-    return [crear('p', 'Si no quiere hacer la cuenta usted mismo, la abogada puede revisar su historia laboral y entregarle un informe. Es un servicio pago: el valor se le informa antes de empezar y nada se envía hasta que usted escriba.'), b];
+    const caja = crear('div', '');
+    caja.className = 'servicio-pago';
+    caja.append(crear('p', 'Si no quiere hacer la cuenta usted mismo, la abogada puede revisar su historia laboral y entregarle un informe. Es un servicio pago: el valor se le informa antes de empezar y nada se envía hasta que usted escriba.'), b);
+    return [caja];
   }
   function panelLectura(id, titulo, abrir, ocultar, secciones, archivo, cargar, activo, volver) {
     const boton = el('ver-' + id);
