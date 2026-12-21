@@ -52,3 +52,12 @@
 .politica ol, .politica ul { padding-left: 1.45rem; }
 .politica li { margin-bottom: .65rem; }
 @media print { #resultado .panel + .panel, #acciones, #anterior, #borrar { display: none; } }
+
+/* Pantalla más ligera: lo esencial a la vista y el detalle plegado. */
+.claves { list-style: none; padding: 0; margin: 0 0 1rem; }
+.claves li { padding: .55rem 0; border-bottom: 1px solid var(--linea); }
+.letra { margin: 0 0 1rem; }
+.letra summary, .reglas-usadas > summary { cursor: pointer; min-height: 44px; padding-block: .7rem; font-weight: 600; color: #1d5fa8; }
+.letra p { font-size: 1rem; margin: .25rem 0 .9rem; }
+.reglas-usadas details { margin-left: .5rem; }
+#whatsapp + #error-resumen + label { display: block; margin-top: 1.1rem; }

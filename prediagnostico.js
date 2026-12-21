@@ -348,13 +348,16 @@ function iniciarPagina() {
     el('detalle').textContent = r.detalle;
     const usadas = [...datos.reglas, ...(datos.relevos ?? [])].filter(f => r.fichas.includes(f.id));
     const lista = el('fuentes');
-    lista.replaceChildren(crear('strong', usadas.length ? 'Reglas utilizadas' : 'Sin cálculo individual'));
+    const grupo = document.createElement('details');
+    grupo.className = 'reglas-usadas';
+    grupo.append(crear('summary', 'Reglas utilizadas (' + usadas.length + '): ver las normas'));
+    lista.replaceChildren(usadas.length ? grupo : crear('strong', 'Sin cálculo individual'));
     for (const f of usadas) {
       const desplegable = document.createElement('details');
       desplegable.append(crear('summary', f.id + ' · ' + f.titulo),
         crear('p', f.queDice), crear('p', f.norma + ' ' + f.sentencia),
         crear('p', 'Fuente consultada el ' + f.consultadaEl + ' · ' + f.fuente));
-      lista.append(desplegable);
+      grupo.append(desplegable);
     }
     const fecha = usadas.map(f => f.consultadaEl).sort().at(-1) || datos.ultimaConsulta;
     el('cautela').textContent = 'Revisión documental más reciente: ' + (fecha || 'pendiente') + '. ' +
