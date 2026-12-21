@@ -185,7 +185,7 @@ function iniciarPagina() {
   const ENTIDADES = [['colpensiones', 'Colpensiones'], ['porvenir', 'Porvenir'], ['proteccion', 'Protección'], ['colfondos', 'Colfondos'], ['skandia', 'Skandia'], ['ruaf', 'No sé dónde estoy afiliado']];
   function elegirEntidad(trozos) {
     const raices = trozos.filter(n => n.nodeType === 1);
-    const todos = sel => raices.flatMap(n => [...n.querySelectorAll(sel)]);
+    const todos = sel => raices.flatMap(n => [...(n.matches(sel) ? [n] : []), ...n.querySelectorAll(sel)]);
     const lista = todos('dl')[0], pasos = todos('[data-entidad]'), fondos = todos('[data-grupo="fondos"]');
     if (!lista || pasos.length < ENTIDADES.length) return;
     const caja = crear('div', '');
