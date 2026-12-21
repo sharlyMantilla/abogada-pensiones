@@ -114,8 +114,9 @@ export function enlaceWhatsApp(numero, mensaje) {
 }
 
 export function mensajeConsulta(resultado, incluirDetalle = false) {
-  // El borrador evita porcentajes, edades, documentos y respuestas de salud.
+  // Las rutas de salud y sobrevivientes omiten el detalle y los identificadores.
   return 'Hola, Dariela. Hice el prediagnóstico de pensión y quisiera consultar mi caso. ' +
+    'Entiendo que es orientación general, no un concepto jurídico ni un cálculo definitivo de mi pensión. ' +
     (incluirDetalle ? 'La orientación fue «' + resultado.titulo + '». ' + resultado.detalle + ' ' : '') +
     (incluirDetalle && resultado.fichas.length ? 'Fichas de orientación: ' + resultado.fichas.join(', ') + '. ' : '') +
     '¿Qué documentos debo preparar y cuál es el valor de la consulta?';
