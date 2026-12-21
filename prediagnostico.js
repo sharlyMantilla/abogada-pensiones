@@ -240,7 +240,7 @@ function iniciarPagina() {
         cerrar.className = 'boton boton-claro';
         cerrar.addEventListener('click', () => { cerrarPanel(); (volver ? volver() : el('orientacion')).focus(); });
         if (id === 'informe') trozos.push(crear('p', 'Si quiere pedir el informe, use «Consultar con Dariela», más abajo. Nada se envía hasta que usted lo decida.'));
-        if (id === 'tutorial') trozos.push(crear('p', 'Cuando tenga el documento, busque el total de semanas y escríbalo en la casilla de arriba. Si no lo consigue ahora, puede continuar con «No lo sé o prefiero omitirlo».'));
+        if (id === 'tutorial') trozos.push(crear('p', 'Cuando tenga el documento, busque el total de semanas y escríbalo en la casilla de arriba. Las páginas de las entidades a veces fallan o piden registrarse: si no lo consigue ahora, puede continuar con «No lo sé o prefiero omitirlo» y recibirá igualmente una orientación.'));
         if (id !== 'informe') trozos.push(...ofrecerInforme());
         contenido.replaceChildren(...trozos, cerrar);
         contenido.hidden = false;
