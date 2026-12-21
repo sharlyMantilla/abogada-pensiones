@@ -208,7 +208,9 @@ function iniciarPagina() {
       botones.push(b);
       caja.append(b);
     }
-    lista.before(caja);
+    // La lista es un trozo suelto que todavía no está en la página: la caja entra en la misma fila.
+    const lugar = trozos.indexOf(lista);
+    if (lugar >= 0) trozos.splice(lugar, 0, caja); else lista.before(caja);
     elegir('');
   }
   function panelLectura(id, titulo, abrir, ocultar, secciones, archivo, cargar, activo, volver) {
